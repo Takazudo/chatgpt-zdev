@@ -297,6 +297,7 @@ def validate(root=ROOT):
                                'production-code route/entry', 'applicable populated, dialog, error and compact states',
                                'Run both reference and product in matched conditions', 'computed styles/geometry',
                                'compare paired screenshots', 'separate non-Fast reviewer if supported',
+                               'Use synthetic data in PR screenshots',
                                'Mark missing evidence blocked'):
                     check(phrase in ui, f'Missing inline UI verification contract {phrase!r} (merge={authorized})')
                 for phrase in common + lifecycle[authorized]:
