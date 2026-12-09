@@ -1,3 +1,9 @@
+## 0.9.7 — 2026-12-09
+
+- Inline task-specific design-system and real-render verification steps in UI handoffs on every runner, including delegated work and continuous waves.
+- Compare the accepted prototype or existing product reference against the actual app in matched populated and interactive states; require deterministic style and behavior checks, paired screenshots and a distinct visual review.
+- Keep backend-only work, the Grok model policy, the seven-skill inventory and merge authorization unchanged.
+
 ## 0.9.6 — 2026-11-26
 
 - Keep prompt-only plans and issue-sweep handoffs in Chat for copying. Do not create or upload duplicate prompt, brief, decisions or plan files, empty Dropbox folders or prompt-only ZIPs, and do not request Dropbox confirmation for those plans.
