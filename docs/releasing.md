@@ -1,5 +1,9 @@
 # Release and migration
 
+## v0.9.7 design-system and rendered UI acceptance
+
+Use the accepted prototype (or a grounded repository comparator), the product's real app entry and isolated representative data. Inline component/token mappings, comparable states, deterministic assertions and visual review in copyable UI prompts across every runner. Preserve actual browser/tool limitations and distinguish missing evidence from a pass. Run the source validator, regression suite and package validation. Synchronize both manifests, merge the source, then update the existing private account plugin in place and read back its version and changed files.
+
 ## v0.9.6 prompt-only handoffs stay in Chat
 
 Use artifact storage only for useful files beyond the complete copyable prompt. Prompt-only plans, issue sweeps and design discussions create no duplicate prompt/brief/decisions/plan files, ZIPs, Dropbox folders or Dropbox confirmation requests. Wrapping planning prose in a file does not change this rule. Keep the prompt in Chat even when real artifacts exist, and omit redundant prompt copies from uploads and bundles. Honor an explicit user request to save the prompt and retain the existing connector, access, conflict and fallback rules for actual uploads.
@@ -86,7 +90,7 @@ Delete any remaining `zdev2` paths from the actual installed inventory as well. 
 ```bash
 python3 scripts/validate.py
 python3 -m unittest discover -s scripts -p 'test_*.py'
-python3 scripts/package.py --output /tmp/zudo-dev-flow-0.9.6.zip
+python3 scripts/package.py --output /tmp/zudo-dev-flow-0.9.7.zip
 ```
 
 Source PR merge and account-plugin update are separate operations.

@@ -172,6 +172,7 @@ def validate(root=ROOT):
         'skills/zwatch/SKILL.md': ['rescan all sessions, windows and panes', 'newly created active sessions', 'Do not restart idle/completed agents', 'explicit user authorization', 'two per run', 'three total per watch', 'do not resend', 'An echoed input alone', 'at most three read-only reconnect checks', 'monitoring has ended', 'stop watching', 'do not invent a default deadline', 'keep unchanged cycles quiet', 'retain the unresolved watch as blocked', 'Preserve the ledger, event deduplication and recovery budgets'],
         'skills/zdev/SKILL.md': ['During the current ChatGPT planning session', 'GitHub and repository history are read-only', 'This includes delegated helpers', 'Do not initiate GitHub-write approval requests here', 'sole planning entry point', '-isask', '-m', '-cccp', '-coc', '-cowsl', '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-a', 'Codex, Claude Code, or Grok', 'before implementation'],
         'skills/zdev/references/execution-environments.md': ['deduplicated allowed set, not an ordered preference list', 'This prompt can run in any supported environment.', 'hard scope constraint', 'select only from that set', 'Do not start or assign an inseparable task whose required implementation or acceptance needs an environment outside the allowed set', 'CI may satisfy legitimate repository gates but does not expand the allowed environments', 'only when Claude Code Cloud Project is selected', 'Reuse the same subagent for follow-ups and corrections within its topic', 'one coherent substantive topic', 'preserve chosen models and effort unless the user explicitly changes them', 'Grok CLI has no computer-use interaction', 'Grok bot cloud likewise uses only actual cloud facilities'],
+        'skills/zdev/references/ui-acceptance.md': ['every user-visible UI/CSS change, regardless of runner', 'omit it for backend-only work', 'exact accepted round', 'rejected alternatives', 'visual direction just to obtain a comparator', 'meaningful populated content', 'actual built product route', 'computed values and bounding boxes', 'winning cascade', 'compare matched screenshot pairs', 'separate reviewer when supported', 'same non-Fast policy', 'leave that UI unverified and off the merge-ready list'],
         'skills/zdev/references/resource-cleanup.md': ['## Manifest and audit', '## Delegated cleanup', 'git worktree remove', 'git branch -d', 'Final checkout/status', 'Plain-language handoff addition'],
         'skills/zdev/references/workflow-contract.md': ['Combinations compose', 'merge or hold decision for each PR', 'Task-specific user constraints', 'Without merge authorization', 'leave it open', 'every helper it delegates perform read-only GitHub research', 'initiate GitHub-write approval requests here', 'before changing implementation code', 'children before parents'],
         'skills/zdev/references/issue-sweep.md': ['--issuesweep', '--issue-sweep-ask', 'no-auto', 'Untouched', 'local task keys', '## Implementation order', 'Do not treat silence as assent'],
@@ -291,6 +292,13 @@ def validate(root=ROOT):
             for authorized, prompt in handoff_variants(template).items():
                 validate_execution_prompt(prompt)
                 check(prompt.find('Before implementing, establish durable GitHub tracking') < prompt.find('Implement the accepted scope in dependency order'), 'Tracking must precede implementation')
+                ui = next((line for line in prompt.splitlines() if line.startswith('UI verification ')), '')
+                for phrase in ('omit for work without UI impact', 'or the existing repo comparator',
+                               'production-code route/entry', 'applicable populated, dialog, error and compact states',
+                               'Run both reference and product in matched conditions', 'computed styles/geometry',
+                               'compare paired screenshots', 'separate non-Fast reviewer if supported',
+                               'Mark missing evidence blocked'):
+                    check(phrase in ui, f'Missing inline UI verification contract {phrase!r} (merge={authorized})')
                 for phrase in common + lifecycle[authorized]:
                     check(phrase in prompt, f'Missing implementation contract {phrase!r} (merge={authorized})')
             if additions is not None:

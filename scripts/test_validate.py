@@ -73,6 +73,19 @@ class ValidationTests(unittest.TestCase):
                        'replace all flags with their plain-language scope and actions'):
             self.assertIn(phrase, contract)
 
+    def test_ui_verification_cannot_be_only_a_reference_or_only_screenshots(self):
+        for required in ('production-code route/entry', 'computed styles/geometry', 'compare paired screenshots'):
+            with self.subTest(required=required):
+                self.mutate_and_reject('skills/zdev/references/handoff.md', required,
+                                       'see the UI guide', 'Missing inline UI verification contract')
+
+    def test_ui_verification_preserves_backend_and_grok_guards(self):
+        for required in ('omit for work without UI impact', 'separate non-Fast reviewer if supported',
+                         'Mark missing evidence blocked'):
+            with self.subTest(required=required):
+                self.mutate_and_reject('skills/zdev/references/handoff.md', required,
+                                       'REMOVED', 'Missing inline UI verification contract')
+
     def test_planning_read_only_and_helper_boundaries_are_required(self):
         for name in ('zdev', 'zplan', 'zgh'):
             with self.subTest(skill=name):
