@@ -1,3 +1,8 @@
+## 0.9.8 — 2026-12-14
+
+- Make Dropbox saving opt-in across planning, prototype rounds and final handoffs. Until asked, continue in Chat without attempting a save or prompting about Dropbox.
+- Keep useful downloads and artifact verification; save only what the user specifies when explicitly requesting Dropbox storage.
+
 ## 0.9.7 — 2026-12-09
 
 - Inline task-specific design-system and real-render verification steps in UI handoffs on every runner, including delegated work and continuous waves.
