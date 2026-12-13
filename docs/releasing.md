@@ -1,5 +1,9 @@
 # Release and migration
 
+## v0.9.8 Dropbox saves are opt-in
+
+Verify prompt-only, prototype iterations, final downloads, input-only Dropbox links, an explicit final-ZIP save and a connector-required confirmation. Validate and package the source, merge it and update the existing private account plugin in place. Read back the version and affected source.
+
 ## v0.9.7 design-system and rendered UI acceptance
 
 Use the accepted prototype (or a grounded repository comparator), the product's real app entry and isolated representative data. Inline component/token mappings, comparable states, deterministic assertions and visual review in copyable UI prompts across every runner. Preserve actual browser/tool limitations and distinguish missing evidence from a pass. Run the source validator, regression suite and package validation. Synchronize both manifests, merge the source, then update the existing private account plugin in place and read back its version and changed files.

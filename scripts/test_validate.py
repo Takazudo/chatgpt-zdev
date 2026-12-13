@@ -102,6 +102,19 @@ class ValidationTests(unittest.TestCase):
         self.assertIn('explicit standalone user request', github)
         self.assertIn('Do not reinterpret delegated planning as standalone authorization', github)
 
+    def test_dropbox_gate_covers_prototype_rounds_and_final_handoffs(self):
+        for filename, phrase in (
+            ('skills/zproto/SKILL.md', 'unless the user explicitly requests a Dropbox save'),
+            ('skills/zdev/references/handoff.md', 'unless the user explicitly requests a Dropbox save'),
+        ):
+            with self.subTest(filename=filename):
+                self.mutate_and_reject(filename, phrase, 'whenever useful', 'Missing Dropbox opt-in gate')
+        self.mutate_and_reject(
+            'skills/zdev/references/artifact-storage.md',
+            'A request to save the final ZIP does not include earlier rounds or later revisions',
+            'Upload all earlier rounds too', 'Missing Dropbox opt-in rule',
+        )
+
     def test_planning_must_not_initiate_write_approval_requests(self):
         self.mutate_and_reject('skills/zdev/SKILL.md',
                               'Do not initiate GitHub-write approval requests here',

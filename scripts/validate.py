@@ -189,6 +189,20 @@ def validate(root=ROOT):
         text = (root / filename).read_text()
         for anchor in required:
             check(anchor in text, f'Missing contract anchor {anchor!r} in {filename}')
+    # All planning entry points must enforce the same Dropbox gate.
+    for filename in (
+        'skills/zdev/SKILL.md', 'skills/zplan/SKILL.md', 'skills/zproto/SKILL.md',
+        'skills/zdev/references/workflow-contract.md', 'skills/zdev/references/handoff.md',
+        'skills/zdev/references/issue-sweep.md',
+    ):
+        check('do not attempt dropbox storage or ask about it unless the user explicitly requests a dropbox save'
+              in (root / filename).read_text().lower(),
+              f'Missing Dropbox opt-in gate in {filename}')
+    storage = (root / 'skills/zdev/references/artifact-storage.md').read_text()
+    for rule in ('Dropbox is opt-in', 'Do not look up or create destination folders',
+                 'A request to save the final ZIP does not include earlier rounds or later revisions',
+                 'provide available Chat attachments/downloads'):
+        check(rule in storage, f'Missing Dropbox opt-in rule: {rule}')
     environment_text = (root / 'skills/zdev/references/execution-environments.md').read_text()
     definitions = dict(re.findall(r'^\| `(-[a-z]+)` \| ([^|]+?) \|', environment_text, re.M))
     expected_definitions = {
