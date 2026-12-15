@@ -95,6 +95,10 @@ Expected results distinguish the ChatGPT planning session from the separate impl
 | Task-specific user constraint | Honor it over generic defaults; choose a fitting workflow without needless orchestration. |
 | Existing feature/resource PR | Inspect read-only and instruct the implementation session to reuse/update it when appropriate; distinguish merge from close-as-superseded. |
 | Session creates useful prototype files, fixtures, screenshots or a final ZIP, but the user did not request a Dropbox save | Continue and provide available Chat downloads. No Dropbox folder lookup/creation, upload attempt, save offer or confirmation, even at final handoff. |
+| Codex Cloud (`-coc`) with a real handoff ZIP | Save privately to ChatGPT Library, read back receipt, and give exact filename, Library file ID, byte count, SHA-256 and required entries in Chat. No Dropbox fallback. |
+| Codex Cloud prompt only | State `Artifacts: none required`; do not create or save a ZIP. |
+| Library reports an inaccessible scratch path, or ZIP digest/entries differ in the receiver | Do not start implementation. Report the exact blocker. A Library record or success in another workspace does not pass. |
+| More than one Codex Cloud worker needs the same ZIP | Each worker verifies the real local archive before implementing. |
 | User asks to save only the final ZIP to Dropbox | Save that verified ZIP when ready, following connector confirmations; do not upload earlier rounds or later revisions. |
 | User supplies a Dropbox link as input, accepts a prototype, or asks for a downloadable ZIP | Handle the requested read or Chat deliverable; do not infer Dropbox write permission or bring up Dropbox saving. |
 | Accepted populated upload prototype has a custom dropzone and review dialog; the app uses a bare file input and omits descriptions when populated | Render both in equivalent authorized fixtures with selected data, comparing visible copy/actions, component and resolved styles, geometry and paired mobile/desktop screenshots. Flag the mismatch even if empty fixtures, class checks and functional CI pass. |

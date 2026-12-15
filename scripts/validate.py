@@ -203,6 +203,13 @@ def validate(root=ROOT):
                  'A request to save the final ZIP does not include earlier rounds or later revisions',
                  'provide available Chat attachments/downloads'):
         check(rule in storage, f'Missing Dropbox opt-in rule: {rule}')
+    for rule in ('private ChatGPT Library', 'fresh directory in its own workspace',
+                 'ZIP CRCs', 'each receiving session', 'Do not fall back to Dropbox'):
+        check(rule in storage, f'Missing Codex Cloud artifact rule: {rule}')
+    handoff = (root / 'skills/zdev/references/handoff.md').read_text()
+    for rule in ('### Codex Cloud artifact preflight', 'Each new worker validates its own copy',
+                 '`Artifacts: none required`'):
+        check(rule in handoff, f'Missing Codex Cloud artifact rule: {rule}')
     environment_text = (root / 'skills/zdev/references/execution-environments.md').read_text()
     definitions = dict(re.findall(r'^\| `(-[a-z]+)` \| ([^|]+?) \|', environment_text, re.M))
     expected_definitions = {

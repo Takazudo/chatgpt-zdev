@@ -115,6 +115,16 @@ class ValidationTests(unittest.TestCase):
             'Upload all earlier rounds too', 'Missing Dropbox opt-in rule',
         )
 
+    def test_codex_cloud_library_preflight_is_fail_closed(self):
+        for filename, phrase in (
+            ('skills/zdev/references/artifact-storage.md', 'fresh directory in its own workspace'),
+            ('skills/zdev/references/artifact-storage.md', 'Do not fall back to Dropbox'),
+            ('skills/zdev/references/handoff.md', 'Each new worker validates its own copy'),
+        ):
+            with self.subTest(filename=filename):
+                self.mutate_and_reject(filename, phrase, 'use the planner receipt',
+                                       'Missing Codex Cloud artifact rule')
+
     def test_planning_must_not_initiate_write_approval_requests(self):
         self.mutate_and_reject('skills/zdev/SKILL.md',
                               'Do not initiate GitHub-write approval requests here',

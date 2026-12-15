@@ -1,5 +1,9 @@
 # Release and migration
 
+## v0.9.9 Codex Cloud Library handoffs
+
+Verify the Codex Cloud path with a real Library ZIP, a prompt-only handoff, a missing receiver-local file, and independent workers. Keep Dropbox opt-in, other hosts unchanged, and do not change the installed audience or identity. Validate and package the source, merge, update the existing personal plugin in place, and read back its release.
+
 ## v0.9.8 Dropbox saves are opt-in
 
 Verify prompt-only, prototype iterations, final downloads, input-only Dropbox links, an explicit final-ZIP save and a connector-required confirmation. Validate and package the source, merge it and update the existing private account plugin in place. Read back the version and affected source.
