@@ -22,6 +22,10 @@ Before delivery, read the complete generated prompt as a new implementing agent.
 
 Select the merge-authorized branch when `-m`/`--merge` or an equally explicit user instruction requests it. State that the author wants the merge completed after development and its gates, including existing automatic updates to published websites or services. Inspect and describe those effects without adding a redundant generic approval gate. Without explicit merge intent, select the non-merge branch. Keep separate deployment actions and any concrete safety, permission or task-specific conflict distinct from the expected automatic effect of merging.
 
+### Codex Cloud artifact preflight
+
+For Codex Cloud with real external inputs, include the confirmed private ChatGPT Library filename, Library file ID, version when available, byte count, SHA-256 and required archive entries in the copyable prompt. Inline the receiving-workspace instruction: materialize the exact item to a fresh directory here, then verify its bytes, CRCs, safe paths and entries before implementation or repository writes. If unavailable, stop and report the exact blocker; do not continue on a summary, a different archive, or planning-session access. Each new worker validates its own copy. If no real files are needed, omit this block and keep `Artifacts: none required`.
+
 ## Copyable prompt template
 
 Replace every placeholder with actual information and omit inapplicable lines. Select exactly one merge-permission branch. Include one complete fenced text block in the final response; report saved additional artifacts and link a real artifact ZIP separately only when available. Do not save a duplicate of this prompt unless the user explicitly requests it. This template describes future work, not work already completed.

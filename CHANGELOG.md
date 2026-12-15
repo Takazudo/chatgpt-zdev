@@ -1,3 +1,8 @@
+## 0.9.9 — 2026-12-16
+
+- Save real Codex Cloud handoff artifacts to private ChatGPT Library by default. Keep prompt-only work in Chat.
+- Require per-receiver ZIP materialization and verification before implementation, and report blockers instead of falling back to Dropbox.
+
 ## 0.9.8 — 2026-12-14
 
 - Make Dropbox saving opt-in across planning, prototype rounds and final handoffs. Until asked, continue in Chat without attempting a save or prompting about Dropbox.
