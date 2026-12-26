@@ -1,5 +1,7 @@
 # Standalone implementation handoff
 
+For `-dots`, apply [Moya orchestration](dots.md) before host selection. Select Codex Cloud within explicit constraints, validate the graph and prepend the direct-session instructions to the completed handoff.
+
 ## Producer checklist
 
 Complete the accepted implementation brief in readable Chat and prompt text: goal, accepted UI and corrections, behavior/states, constraints and non-goals, acceptance criteria, components, dependency order, verification and actual permissions. The current ChatGPT planning session and its delegated helpers perform read-only GitHub research. Do not create or change issues, epics, labels, comments, branches, commits or PRs, close or merge anything, or initiate GitHub-write approval requests here. Prepare the tracking structure and proposed issue content in the handoff. This session boundary does not restrict the separate implementation agent: require it to establish issue tracking before implementation, as specified in [implementation tracking](implementation-tracking.md).

@@ -1,5 +1,7 @@
 # Execution environments
 
+For `-dots`, apply [Moya orchestration](dots.md) before host selection. Select Codex Cloud within explicit constraints, validate the graph and prepend the direct-session instructions to the completed handoff.
+
 Read this contract before selecting executable scope or adding environment-specific handoff instructions. Environment arguments form a deduplicated allowed set, not an ordered preference list. Normalize the harmless spaced spelling `- cccp` to `-cccp`. Honor explicit environment constraints stated in prose as well as flags; the current planning or implementation host never supplies extra permission.
 
 | Flag | Allowed execution environment | Worker meaning when selected |

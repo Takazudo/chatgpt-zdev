@@ -1,9 +1,11 @@
 ---
 name: zdev
-description: "Plan Takazudo development work in Chat, optionally prototype UI or sweep issues, and deliver a standalone prompt for Codex, Claude Code, or Grok. Supports ten cloud/local execution environments and continuous issue-sweep/development with -a."
+description: "Use -dots for Moya orchestration. Plan Takazudo development work in Chat, optionally prototype UI or sweep issues, and deliver a standalone prompt for Codex, Claude Code, or Grok. Supports ten cloud/local execution environments and continuous issue-sweep/development with -a."
 ---
 
 # zdev
+
+For `-dots`, read [Moya orchestration](references/dots.md) first. Address the standalone handoff to Moya, who directly coordinates Codex Cloud sessions. Apply this selection before the ordinary host default.
 
 Read [the workflow contract](references/workflow-contract.md), [the handoff rules](references/handoff.md), [implementation tracking](references/implementation-tracking.md), [the artifact storage rules](references/artifact-storage.md), [terminal resource cleanup](references/resource-cleanup.md), and the relevant `zplan`, `zproto`, or `zgh` skill.
 

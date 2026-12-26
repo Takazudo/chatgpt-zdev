@@ -1,3 +1,7 @@
+## 0.10.0 — 2026-12-26
+
+- Add `-dots` for Moya to coordinate direct Codex Cloud sessions, review and recovery.
+
 ## 0.9.9 — 2026-12-16
 
 - Save real Codex Cloud handoff artifacts to private ChatGPT Library by default. Keep prompt-only work in Chat.

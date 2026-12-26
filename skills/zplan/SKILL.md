@@ -5,6 +5,8 @@ description: "Turn a rough development request or issue into a repository-ground
 
 # zplan
 
+For `-dots`, apply [Moya orchestration](../zdev/references/dots.md) before host selection. Select Codex Cloud within explicit constraints, validate the graph and prepend the direct-session instructions to the completed handoff.
+
 Read [the workflow contract](../zdev/references/workflow-contract.md). Use `zgh` for read-only repository research.
 
 Read [execution environments](../zdev/references/execution-environments.md) before selecting executable scope. Resolve the deduplicated allowed set, task requirements and selected host or portable result; exclude incompatible tasks and carry their unmet acceptance requirements. Read [Project execution](../zdev/references/claude-code-cloud-project.md) only when Project is selected, not merely a candidate. For `-a`, read [continuous development](../zdev/references/continuous-development.md) and reapply the same environment filter each wave on every supported host. Local CLI child work uses substantive-topic subagents when available. Plan the first ready wave and continuation policy separately. Environment choice, continuous scope and merge authority are independent.
