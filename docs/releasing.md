@@ -1,5 +1,9 @@
 # Release and migration
 
+## v0.10.0 Moya orchestration
+
+Check focused and parallel plans, host conflicts, blocked work, recovery, prototype gates and both lifecycle switches. Validate all ten hosts and the portable profile, then inspect the packaged orchestration reference. Source integration does not publish the plugin.
+
 ## v0.9.9 Codex Cloud Library handoffs
 
 Verify the Codex Cloud path with a real Library ZIP, a prompt-only handoff, a missing receiver-local file, and independent workers. Keep Dropbox opt-in, other hosts unchanged, and do not change the installed audience or identity. Validate and package the source, merge, update the existing personal plugin in place, and read back its release.

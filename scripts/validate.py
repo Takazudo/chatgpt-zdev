@@ -29,7 +29,7 @@ def validate_execution_prompt(prompt):
     flag_prose = re.sub(r'```(?:bash|sh|shell|console)\n.*?```', '', flag_prose, flags=re.S)
     flag_prose = re.sub(r'`([^`\n]+)`', lambda m: '' if re.match(commands + r'\s', m[1]) else m[0], flag_prose)
     flag_prose = re.sub(r'(?im)^\s*(?:run\s+)?' + commands + r'\s+[^\n]*$', '', flag_prose)
-    flags = r'--(?:merge|prototype|issuesweep|issue-sweep(?:-ask)?|refresh-epic|plan-only|filter|exclude)|-(?:[ \t]*cccp|ccc|coc|cowsl|comac|ccwsl|ccmac|grmac|grwsl|grc|isask|is|pr|po|re|ex|m|f|a)'
+    flags = r'--(?:merge|prototype|issuesweep|issue-sweep(?:-ask)?|refresh-epic|plan-only|filter|exclude)|-(?:[ \t]*cccp|ccc|coc|cowsl|comac|ccwsl|ccmac|grmac|grwsl|grc|dots|isask|is|pr|po|re|ex|m|f|a)'
     if re.search(r'(?<![\w-])(?:' + flags + r')(?![\w-])', flag_prose):
         raise ValueError('Raw planning flag in execution prompt')
 
@@ -78,6 +78,7 @@ def execution_additions(root=ROOT):
     if len(environments) != 4:
         raise ValueError('Expected environment, local worker and two Grok capability additions')
     return {
+        'dots': blocks('dots')[0],
         'environment': environments[0],
         'local': environments[1],
         'grok_local': environments[2],
@@ -87,12 +88,21 @@ def execution_additions(root=ROOT):
     }
 
 
-def handoff_profiles(template, additions):
+def dots_target(allowed):
+    """Resolve the documented coordinator constraint for handoff checks."""
+    if allowed and 'coc' not in allowed:
+        raise ValueError('Moya requires Codex Cloud')
+    return 'coc'
+
+
+def handoff_profiles(template, additions, *, dots=False, allowed=()):
     """Compose template checks for resolved targets, merge and continuous modes."""
     for authorized, base in handoff_variants(template).items():
-        for target in ('portable', 'ccc', 'cccp', 'coc', 'cowsl', 'comac', 'ccwsl', 'ccmac', 'grmac', 'grwsl', 'grc'):
+        for target in (dots_target(allowed),) if dots else ('portable', 'ccc', 'cccp', 'coc', 'cowsl', 'comac', 'ccwsl', 'ccmac', 'grmac', 'grwsl', 'grc'):
             for continuous in (False, True):
                 parts = [base, additions['environment']]
+                if dots:
+                    parts.insert(0, additions['dots'])
                 if target == 'cccp':
                     parts.append(additions['project'])
                 elif target in ('cowsl', 'comac', 'ccwsl', 'ccmac'):
@@ -324,8 +334,9 @@ def validate(root=ROOT):
                 for phrase in common + lifecycle[authorized]:
                     check(phrase in prompt, f'Missing implementation contract {phrase!r} (merge={authorized})')
             if additions is not None:
-                for target, authorized, continuous, composed in handoff_profiles(template, additions):
-                    validate_execution_prompt(composed)
+                for dots in (False, True):
+                    for _, _, _, composed in handoff_profiles(template, additions, dots=dots):
+                        validate_execution_prompt(composed)
         except ValueError as exc:
             errors.append(str(exc))
     kicad = (root / 'skills/zkicadactions/references/templates.md').read_text()

@@ -5,6 +5,7 @@ A personal ChatGPT plugin for repository-grounded development planning in Chat, 
 ## Use
 
 - `zdev for https://github.com/owner/repo: <goal>` plans the work and returns a copyable implementation prompt.
+- `zdev -dots ...` gives Moya the plan to run through direct Codex Cloud sessions. `-dots -coc -m` requests reviewed merges. `-dots -a` repeats the sweep without granting merge authority. `-dots -pr` waits for prototype acceptance. A Mac-only constraint conflicts with this mode. See [routing and examples](skills/zdev/references/dots.md).
 - `zdev -pr ...` iterates UI prototypes in Chat until the user accepts a direction, then plans and packages real artifacts when available.
 - `zdev -is ...` sweeps the requested backlog with one bulk triage checkpoint. `-isask` interviews candidates, including postponed issues. If both appear, `-isask` wins.
 - `zdev -m -is for https://github.com/zudolab/zudo-text` sweeps issues, and tells the later implementation session to merge only after complete implementation and verification under repository policy.

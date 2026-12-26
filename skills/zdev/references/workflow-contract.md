@@ -1,5 +1,7 @@
 # zdev workflow contract
 
+For `-dots`, apply [Moya orchestration](dots.md) before host selection. Select Codex Cloud within explicit constraints, validate the graph and prepend the direct-session instructions to the completed handoff.
+
 ## Chat plan to a standalone implementation session
 
 The current ChatGPT planning session and every helper it delegates perform read-only GitHub research. Do not create or update issues, epics, labels, comments, branches or PRs; do not commit, push, close or merge, or initiate GitHub-write approval requests here. Return a self-contained prompt plus necessary artifacts. This is a session-specific boundary, not a prohibition on issue tracking by the separate implementing agent.

@@ -64,7 +64,7 @@ class ValidationTests(unittest.TestCase):
         facade = (self.root / 'skills/zdev/SKILL.md').read_text()
         self.assertIn('sole planning entry point', facade)
         for flag in ('-m', '-pr', '-is', '-isask', '-ccc', '-cccp', '-coc', '-cowsl',
-                     '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-a'):
+                     '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-dots', '-a'):
             self.assertIn(flag, facade)
         contract = (self.root / 'skills/zdev/references/workflow-contract.md').read_text()
         for phrase in ('`-isask` wins', '`-isask -m -pr`', 'merge or hold decision for each PR',
@@ -278,6 +278,7 @@ class ValidationTests(unittest.TestCase):
                 ('Target: `-ccmac`.', 'Raw planning flag'),
                 ('Target: `-grmac`.', 'Raw planning flag'),
                 ('Target: `-grwsl`.', 'Raw planning flag'),
+                ('Target: `-dots`.', 'Raw planning flag'),
                 ('Target: `-grc`.', 'Raw planning flag'),
                 ('Use - cccp for the manager.', 'Raw planning flag'),
                 ('Continue with -a after the first PR.', 'Raw planning flag'),
@@ -333,6 +334,24 @@ class ValidationTests(unittest.TestCase):
                     self.assertIn('You are instructed to complete the merge after development', composed)
                     self.assertIn('This includes updates to published websites or services automatically triggered', composed)
                     self.assertIn('report available automatic deployment results separately without assuming deployment succeeded', composed)
+
+    def test_moya_composition(self):
+        additions = execution_additions(self.root)
+        template = self.prompt_template()
+        for hosts in [(), ('coc',), ('grc', 'coc'), ('coc', 'comac')]:
+            profiles = list(handoff_profiles(template, additions, dots=True, allowed=hosts))
+            self.assertEqual(len(profiles), 4)
+            for target, merge, continuous, prompt in profiles:
+                self.assertEqual(target, 'coc')
+                self.assertTrue(prompt.startswith('Moya, you own this graph'))
+                self.assertNotIn(additions['grok_cloud'], prompt)
+                self.assertEqual(additions['continuous'] in prompt, continuous)
+                self.assertEqual('Keep delivery issues open pending integration' in prompt, not merge)
+                validate_execution_prompt(prompt)
+        with self.assertRaisesRegex(ValueError, 'requires Codex Cloud'):
+            list(handoff_profiles(template, additions, dots=True, allowed=('grc', 'comac')))
+        for *_, prompt in handoff_profiles(template, additions):
+            self.assertNotIn(additions['dots'], prompt)
 
     def test_environment_mapping_cannot_drift(self):
         self.mutate_and_reject('skills/zdev/references/execution-environments.md',
