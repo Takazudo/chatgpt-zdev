@@ -12,6 +12,8 @@ def validate_execution_prompt(prompt):
     """Reject planner dependencies in execution prose, allowing factual paths/commands."""
     if re.search(r'(?i)\b(?:app|plugin)://', prompt):
         raise ValueError('Nonportable app/plugin link in execution prompt')
+    if re.search(r'https?://chatgpt\.com/(?:g/[^/\s]+/)?(?:c|share)/', prompt, re.I):
+        raise ValueError('Chat link in standalone execution prompt')
     # Repository URLs and source paths can legitimately contain a skill's name.
     prose = re.sub(r'https?://[^\s`<>]+', '', prompt)
     prose = re.sub(r'(?<!\w)(?:\.{0,2}/)?(?:[\w.-]+/)+[\w.-]+', '', prose)
@@ -188,7 +190,10 @@ def validate(root=ROOT):
             'Write every complete child prompt here before handoff', 'including later dependent sessions',
             'acyclic prerequisites', 'The flow overview is the diagram alone.',
             'After validation and the in-chat diagram', 'Google Chrome', 'Honor later pauses',
-            'Never re-send a confirmed delivery',
+            'https://chatgpt.com/c/<conversation-id>?no_universal_links=1',
+            'Use the verified URL as the primary handoff', 'Never guess an ID',
+            'END-DISPATCH', 'one check the Dot must read from the plan itself',
+            'attach the verified file to the same session', 'Never re-send a confirmed delivery',
             'Resume only confirmed missing parts', 'If delivery remains uncertain, stop sending', 'An acknowledgement alone proves receipt.',
             'Send each prepared prompt intact', 'Do not rewrite the plan',
         ],
@@ -210,6 +215,11 @@ def validate(root=ROOT):
         text = (root / filename).read_text()
         for anchor in required:
             check(anchor in text, f'Missing contract anchor {anchor!r} in {filename}')
+    dots = (root / 'skills/zdev/references/dots.md').read_text()
+    # Keep account-specific links out of the reusable instructions, even in examples.
+    check(re.findall(r'https?://chatgpt\.com/[^\s`]+', dots, re.I) ==
+          ['https://chatgpt.com/c/<conversation-id>?no_universal_links=1'],
+          'Expected only the private conversation URL template in Dot instructions')
     # All planning entry points must enforce the same Dropbox gate.
     for filename in (
         'skills/zdev/SKILL.md', 'skills/zplan/SKILL.md', 'skills/zproto/SKILL.md',

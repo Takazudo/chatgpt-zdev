@@ -1,5 +1,9 @@
 # Release and migration
 
+## v0.12.0 Private planning links
+
+Check a normal conversation and a project redirect with the same ID. Verify the correct final revision is visible, the URL stays in the private coordinator message and the handoff remains standalone. Exercise an inaccessible plan, an expired worker download and an interrupted send without creating duplicate work. Use dry runs unless a real delivery is requested. Validate, run tests, package and compare the manifests and files. After integration, update the existing private plugin and read back its release and sources.
+
 ## v0.11.0 Prepared Dot handoffs and Chrome delivery
 
 Compare the prepared and delegated versions of the same multi-topic request. Check the diagram, complete per-session prompts, review ownership and gates, then verify one delivery and no duplicate on resume. Test an unavailable Chrome session without sending. Validate, package and compare both manifests. After an authorized update read back the existing private plugin and changed sources.

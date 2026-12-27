@@ -6,7 +6,7 @@ A personal ChatGPT plugin for repository-grounded development planning in Chat, 
 
 - `zdev for https://github.com/owner/repo: <goal>` plans the work and returns a copyable implementation prompt.
 - `zdev -dots ...` prepares a Codex Cloud plan in this chat, shows the flow in Mermaid and supplies every direct implementation and review prompt, including dependencies. The user's Dot coordinates execution. Preparation alone sends nothing.
-- `zdev -dots -delegate ...` shows the same plan first, then sends it to the intended Dot through ChatGPT in Chrome and verifies delivery. Add `-m` to request reviewed merges. Continuous work (`-a`), UI acceptance and separate release permissions remain independent. See [Dot coordination](skills/zdev/references/dots.md).
+- `zdev -dots -delegate ...` shows the same plan first, then sends the intended Dot a verified private ChatGPT conversation URL in Chrome. Check the revision and prompt manifest with the Dot. Send missing content privately if needed. Each worker checks its own input files. Add `-m` to request reviewed merges. Continuous work (`-a`), UI acceptance and separate release permissions remain independent. See [Dot coordination](skills/zdev/references/dots.md).
 - `zdev -pr ...` iterates UI prototypes in Chat until the user accepts a direction, then plans and packages real artifacts when available.
 - `zdev -is ...` sweeps the requested backlog with one bulk triage checkpoint. `-isask` interviews candidates, including postponed issues. If both appear, `-isask` wins.
 - `zdev -m -is for https://github.com/zudolab/zudo-text` sweeps issues, and tells the later implementation session to merge only after complete implementation and verification under repository policy.

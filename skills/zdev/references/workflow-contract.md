@@ -1,6 +1,6 @@
 # zdev workflow contract
 
-For `-dots`, follow [Dot coordination](dots.md) before host selection. The current session completes the dependency graph and every standalone child and review prompt, then shows the Mermaid flow here. The Dot coordinates execution. Only `-dots -delegate` or an explicit send request adds delivery through ChatGPT in Chrome.
+For `-dots`, follow [Dot coordination](dots.md) before host selection. The current session completes the dependency graph and every standalone child and review prompt, then shows the Mermaid flow here. The Dot coordinates execution. Only `-dots -delegate` or an explicit send request adds delivery of the verified private planning chat URL through ChatGPT in Chrome.
 
 ## Chat plan to a standalone implementation session
 
@@ -28,7 +28,7 @@ Resolve the deduplicated allowed environment set before selecting scope using [e
 |---|---|---|
 | no flag and no explicit merge instruction | Plan and record scope, dependencies, tracking structure, verification and permissions. | Establish/reuse tracking, implement and verify, keep issues updated, and leave the PR and delivery issues open pending integration. |
 | `-dots` | Plan to Codex Cloud depth here, split independent outcomes, prepare every prompt and show the flow in Mermaid. | Return the finished handoff for the user's Dot to coordinate. No automatic send or merge. |
-| `-dots -delegate` | Complete and display exactly the same plan first. | Deliver it once to the intended Dot via ChatGPT in Chrome. Verify delivery separately from execution. No additional merge, release or setup permission. |
+| `-dots -delegate` | Complete and display exactly the same plan first. | Send the private planning chat URL, revision and checks once. Confirm the Dot read the complete plan. Verify each worker’s inputs separately from execution. No additional merge, release or setup permission. |
 | `-m` / `--merge` | Record the author's explicit request to merge after development. Planning never creates PRs or merges. | Establish/reuse tracking and keep it current. Complete eligible merges under repository policy after verification, review, approvals and current-head checks, including existing automatic website/service updates triggered by merging. Close fully completed children after confirmed integration, then eligible parents. Separate deployment or release actions need their own authorization. |
 | `-is` / `--issuesweep` / `--issue-sweep` | Triage the requested backlog with a bulk checkpoint and named task groups. | Track and implement only the accepted scope in dependency order; reuse selected original issues and preserve unrelated coordination. |
 | `-isask` / `--issue-sweep-ask` | Revisit postponed candidates with the interview checkpoint; wins over `-is`. | Same tracking and implementation lifecycle for accepted scope only. |

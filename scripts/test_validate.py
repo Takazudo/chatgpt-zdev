@@ -340,11 +340,25 @@ class ValidationTests(unittest.TestCase):
         for guard in ('Write every complete child prompt here before handoff',
                       'The flow overview is the diagram alone.',
                       'After validation and the in-chat diagram', 'Never re-send a confirmed delivery',
+                      'https://chatgpt.com/c/<conversation-id>?no_universal_links=1',
+                      'Use the verified URL as the primary handoff', 'Never guess an ID',
+                      'END-DISPATCH', 'one check the Dot must read from the plan itself',
+                      'attach the verified file to the same session',
                       'Resume only confirmed missing parts', 'If delivery remains uncertain, stop sending',
                       'Send each prepared prompt intact', 'Do not rewrite the plan'):
             with self.subTest(guard=guard):
                 self.mutate_and_reject('skills/zdev/references/dots.md', guard,
                                        'REMOVED', 'Missing contract anchor')
+
+    def test_dot_url_stays_in_private_delivery_instructions(self):
+        for path in ('c/example?no_universal_links=1', 'g/project/c/example', 'share/example'):
+            with self.subTest(path=path):
+                link = 'https://chatgpt.com/' + path
+                with self.assertRaisesRegex(ValueError, 'Chat link in standalone'):
+                    validate_execution_prompt(f'Open {link} to retrieve your instructions.')
+                self.mutate_and_reject('skills/zdev/references/dots.md', '## Coordinator block',
+                                       f'{link}\n\n## Coordinator block', 'private conversation URL template')
+        validate_execution_prompt('Read https://github.com/example/repo/issues/7.')
 
     def test_dot_composition(self):
         additions = execution_additions(self.root)

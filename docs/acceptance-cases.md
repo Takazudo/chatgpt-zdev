@@ -6,7 +6,11 @@ Expected results distinguish the ChatGPT planning session from the separate impl
 |---|---|
 | `zdev` rough request | Complete grounded standalone prompt plus necessary artifacts; the planning Chat and its helpers perform only read-only GitHub research and initiate no GitHub-write approval requests. |
 | `-dots` with two independent topics and a dependent integration | Show a Mermaid fork and join here. Supply ready-to-send prompts for both topics, integration and each independent review before contacting anyone. No send, merge or nested manager. |
-| `-dots -m -delegate` | Show the same graph and prompt set before sending via Chrome. Verify the intended Dot, full outgoing handoff and attachments. Distinguish acknowledgement from actual launch. Preserve reviewed merge intent. |
+| `-dots -m -delegate` | Show the same graph and prompt set before sending via Chrome. Verify the intended Dot, private planning URL, revision, prompt manifest and file checks. Distinguish acknowledgement from actual launch. Preserve reviewed merge intent. |
+| Final plan visible at a project URL ending in `/c/<conversation-id>` | Verify the short private URL with `?no_universal_links=1` opens the same ID and final revision. Send only the link and checklist to the Dot. Keep prompts standalone. |
+| Title collision, stale draft, unrelated private material or wrong conversation | Withhold the unverified link. Deliver the approved content privately to the verified recipient. Never create a public share. |
+| Dot acknowledges but cannot read a file or sees an earlier revision | Reconcile the ID, send only missing content privately and verify the end marker, prompt keys and file hashes before launch. |
+| Dot verified the ZIP but a worker reports HTTP 401 | Attach the verified original to that session. Confirm its local size, hash, CRCs, paths and entry points before resuming. No duplicate worker. |
 | `-delegate` alone, a quoted example or an unresolved host conflict | No send. Explain any missing mode or incompatible host. |
 | Ambiguous recipient, upload failure or uncertain send | Preserve the plan and drafts. Resolve identity or missing content. Reconcile the handoff ID with the visible thread before any retry. |
 | Focused implementation task | Prompt directs the implementing agent to inspect state, reuse or create one tracker, and then implement. It includes accepted requirements, acceptance criteria and verification. |
