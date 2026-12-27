@@ -1,3 +1,8 @@
+## 0.12.0 — 2026-12-27
+
+- Send a verified private planning chat URL and revision checklist to the intended Dot on explicit delegation. Keep the full plan in the original conversation.
+- Check the Dot's receipt against the final prompt set. Recover inaccessible inputs with direct private attachments in the same sessions.
+
 ## 0.11.0 — 2026-12-27
 
 - Complete all implementation and review prompts and show the Mermaid flow in the current chat before handing execution to a Dot.

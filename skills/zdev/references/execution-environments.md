@@ -1,6 +1,6 @@
 # Execution environments
 
-For `-dots`, follow [Dot coordination](dots.md) before host selection. The current session completes the dependency graph and every standalone child and review prompt, then shows the Mermaid flow here. The Dot coordinates execution. Only `-dots -delegate` or an explicit send request adds delivery through ChatGPT in Chrome.
+For `-dots`, follow [Dot coordination](dots.md) before host selection. The current session completes the dependency graph and every standalone child and review prompt, then shows the Mermaid flow here. The Dot coordinates execution. Only `-dots -delegate` or an explicit send request adds delivery of the verified private planning chat URL through ChatGPT in Chrome.
 
 Read this contract before selecting executable scope or adding environment-specific handoff instructions. Environment arguments form a deduplicated allowed set, not an ordered preference list. Normalize the harmless spaced spelling `- cccp` to `-cccp`. Honor explicit environment constraints stated in prose as well as flags; the current planning or implementation host never supplies extra permission.
 
