@@ -340,6 +340,7 @@ class ValidationTests(unittest.TestCase):
         for guard in ('Write every complete child prompt here before handoff',
                       'The flow overview is the diagram alone.',
                       'After validation and the in-chat diagram', 'Never re-send a confirmed delivery',
+                      'Resume only confirmed missing parts', 'If delivery remains uncertain, stop sending',
                       'Send each prepared prompt intact', 'Do not rewrite the plan'):
             with self.subTest(guard=guard):
                 self.mutate_and_reject('skills/zdev/references/dots.md', guard,
