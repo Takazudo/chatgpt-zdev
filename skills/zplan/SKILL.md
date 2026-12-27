@@ -5,7 +5,7 @@ description: "Turn a rough development request or issue into a repository-ground
 
 # zplan
 
-For `-dots`, apply [Moya orchestration](../zdev/references/dots.md) before host selection. Select Codex Cloud within explicit constraints, validate the graph and prepend the direct-session instructions to the completed handoff.
+For `-dots`, follow [Dot coordination](../zdev/references/dots.md) before host selection. The current session completes the dependency graph and every standalone child and review prompt, then shows the Mermaid flow here. The Dot coordinates execution. Only `-dots -delegate` or an explicit send request adds delivery through ChatGPT in Chrome.
 
 Read [the workflow contract](../zdev/references/workflow-contract.md). Use `zgh` for read-only repository research.
 

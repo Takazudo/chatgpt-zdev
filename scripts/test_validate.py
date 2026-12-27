@@ -64,7 +64,7 @@ class ValidationTests(unittest.TestCase):
         facade = (self.root / 'skills/zdev/SKILL.md').read_text()
         self.assertIn('sole planning entry point', facade)
         for flag in ('-m', '-pr', '-is', '-isask', '-ccc', '-cccp', '-coc', '-cowsl',
-                     '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-dots', '-a'):
+                     '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-dots', '-delegate', '-a'):
             self.assertIn(flag, facade)
         contract = (self.root / 'skills/zdev/references/workflow-contract.md').read_text()
         for phrase in ('`-isask` wins', '`-isask -m -pr`', 'merge or hold decision for each PR',
@@ -279,6 +279,7 @@ class ValidationTests(unittest.TestCase):
                 ('Target: `-grmac`.', 'Raw planning flag'),
                 ('Target: `-grwsl`.', 'Raw planning flag'),
                 ('Target: `-dots`.', 'Raw planning flag'),
+                ('Deliver: `-delegate`.', 'Raw planning flag'),
                 ('Target: `-grc`.', 'Raw planning flag'),
                 ('Use - cccp for the manager.', 'Raw planning flag'),
                 ('Continue with -a after the first PR.', 'Raw planning flag'),
@@ -335,15 +336,29 @@ class ValidationTests(unittest.TestCase):
                     self.assertIn('This includes updates to published websites or services automatically triggered', composed)
                     self.assertIn('report available automatic deployment results separately without assuming deployment succeeded', composed)
 
-    def test_moya_composition(self):
+    def test_dot_planning_and_delivery_guards(self):
+        for guard in ('Write every complete child prompt here before handoff',
+                      'The flow overview is the diagram alone.',
+                      'After validation and the in-chat diagram', 'Never re-send a confirmed delivery',
+                      'Resume only confirmed missing parts', 'If delivery remains uncertain, stop sending',
+                      'Send each prepared prompt intact', 'Do not rewrite the plan'):
+            with self.subTest(guard=guard):
+                self.mutate_and_reject('skills/zdev/references/dots.md', guard,
+                                       'REMOVED', 'Missing contract anchor')
+
+    def test_dot_composition(self):
         additions = execution_additions(self.root)
         template = self.prompt_template()
+        with self.assertRaisesRegex(ValueError, 'requires Dot coordination'):
+            list(handoff_profiles(template, additions, delegate=True))
         for hosts in [(), ('coc',), ('grc', 'coc'), ('coc', 'comac')]:
             profiles = list(handoff_profiles(template, additions, dots=True, allowed=hosts))
             self.assertEqual(len(profiles), 4)
+            delivered = list(handoff_profiles(template, additions, dots=True, delegate=True, allowed=hosts))
+            self.assertEqual(profiles, delivered)
             for target, merge, continuous, prompt in profiles:
                 self.assertEqual(target, 'coc')
-                self.assertTrue(prompt.startswith('Moya, you own this graph'))
+                self.assertTrue(prompt.startswith('You are the execution coordinator'))
                 self.assertNotIn(additions['grok_cloud'], prompt)
                 self.assertEqual(additions['continuous'] in prompt, continuous)
                 self.assertEqual('Keep delivery issues open pending integration' in prompt, not merge)

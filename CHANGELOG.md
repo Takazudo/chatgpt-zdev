@@ -1,6 +1,11 @@
+## 0.11.0 — 2026-12-27
+
+- Complete all implementation and review prompts and show the Mermaid flow in the current chat before handing execution to a Dot.
+- Add explicit `-dots -delegate` delivery through Google Chrome with destination, completeness and duplicate checks.
+
 ## 0.10.0 — 2026-12-26
 
-- Add `-dots` for Moya to coordinate direct Codex Cloud sessions, review and recovery.
+- Add `-dots` for the user's Dot to coordinate direct Codex Cloud sessions, review and recovery.
 
 ## 0.9.9 — 2026-12-16
 

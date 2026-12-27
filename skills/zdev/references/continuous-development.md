@@ -4,6 +4,8 @@ Use this reference for explicit `-a`, or an equally explicit request for repeate
 
 ## Ground the first wave
 
+For [Dot coordination](dots.md), prepare every known wave here, with complete instructions for subsequent sweeps, routine repairs and repeat reviews. The Dot dispatches those instructions against verified findings. It returns material changes of scope or design to the planner.
+
 Read repository instructions and fully inventory open issues and PRs with pagination. Read candidate bodies and relevant comments, recent merged work, current source and available CI evidence. Record the target branch and inspected SHA. An open issue may be an acceptance hold after its code landed; confirm the remaining requirement before proposing another implementation. A stale title is not proof that a bug remains.
 
 Show the inventory's coverage, dispositions, first ready tasks, dependency order, acceptance criteria and verification in the brief. `-a` explicitly accepts routine fixes to found bugs and problems within the requested repository/scope, including new defects found during the loop; do not request another bulk approval for that same work. Honor user-supplied include/exclude filters. This does not authorize unrelated features, a new product direction, redesign, destructive operations, production-data changes, releases or deployments. An explicit `-isask` interview takes precedence; keep unaccepted candidates held. An explicit prototype request still requires UI acceptance. Under continuous mode alone, park unresolved UI/design topics and finish the independent plan.

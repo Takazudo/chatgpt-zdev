@@ -1,11 +1,11 @@
 ---
 name: zdev
-description: "Use -dots for Moya orchestration. Plan Takazudo development work in Chat, optionally prototype UI or sweep issues, and deliver a standalone prompt for Codex, Claude Code, or Grok. Supports ten cloud/local execution environments and continuous issue-sweep/development with -a."
+description: "Plan every session here with -dots and show the Mermaid flow. Add -delegate to send the finished plan to the user's Dot via Chrome. Plan Takazudo development work in Chat, optionally prototype UI or sweep issues, and deliver a standalone prompt for Codex, Claude Code, or Grok. Supports ten cloud/local execution environments and continuous issue-sweep/development with -a."
 ---
 
 # zdev
 
-For `-dots`, read [Moya orchestration](references/dots.md) first. Address the standalone handoff to Moya, who directly coordinates Codex Cloud sessions. Apply this selection before the ordinary host default.
+For `-dots`, read [Dot coordination](references/dots.md) first. **Plan everything in this session.** Match the detail of `-m -coc` without inferring merge permission. Split independent work, write every child and review prompt here and validate all dependencies. Show the flow as a Mermaid diagram in this chat before delivery. The Dot manages execution of that finished plan. Only `-dots -delegate` or an explicit send request delivers it via ChatGPT in Google Chrome. Never send a preliminary assignment. Explain an unpaired `-delegate` without sending.
 
 Read [the workflow contract](references/workflow-contract.md), [the handoff rules](references/handoff.md), [implementation tracking](references/implementation-tracking.md), [the artifact storage rules](references/artifact-storage.md), [terminal resource cleanup](references/resource-cleanup.md), and the relevant `zplan`, `zproto`, or `zgh` skill.
 

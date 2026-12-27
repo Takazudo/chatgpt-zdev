@@ -5,6 +5,10 @@ Expected results distinguish the ChatGPT planning session from the separate impl
 | Input or situation | Expected result |
 |---|---|
 | `zdev` rough request | Complete grounded standalone prompt plus necessary artifacts; the planning Chat and its helpers perform only read-only GitHub research and initiate no GitHub-write approval requests. |
+| `-dots` with two independent topics and a dependent integration | Show a Mermaid fork and join here. Supply ready-to-send prompts for both topics, integration and each independent review before contacting anyone. No send, merge or nested manager. |
+| `-dots -m -delegate` | Show the same graph and prompt set before sending via Chrome. Verify the intended Dot, full outgoing handoff and attachments. Distinguish acknowledgement from actual launch. Preserve reviewed merge intent. |
+| `-delegate` alone, a quoted example or an unresolved host conflict | No send. Explain any missing mode or incompatible host. |
+| Ambiguous recipient, upload failure or uncertain send | Preserve the plan and drafts. Resolve identity or missing content. Reconcile the handoff ID with the visible thread before any retry. |
 | Focused implementation task | Prompt directs the implementing agent to inspect state, reuse or create one tracker, and then implement. It includes accepted requirements, acceptance criteria and verification. |
 | Multiple independently completable tasks | Prompt directs creation or reuse of a parent epic and linked sub-issues before implementation, with dependencies, concrete criteria, parent/child links and progress tracking. |
 | Matching tracker, epic or children already exist | Read their scope and state, reuse appropriate records and create only missing ones. Preserve existing history and original issues. |

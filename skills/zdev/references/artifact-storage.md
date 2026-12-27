@@ -1,5 +1,7 @@
 # Artifact storage
 
+For an explicitly delegated [Dot handoff](dots.md), a long set of prompts may travel as one private message attachment. This is transport for that message only. Keep the full handoff available in this chat. Do not archive duplicate prompts, change the channel for actual inputs, expose private sources or grant new repository writes.
+
 ## Codex Cloud handoffs
 
 When Codex Cloud is selected (including through `-coc`), save real final handoff artifacts to **private ChatGPT Library** by default. Use the Library upload and materialization capabilities exposed by the host. Save only implementer-needed files or the final verified ZIP, not temporary prototype rounds, a duplicate prompt, secrets, or unrelated files. Keep the copyable prompt in Chat. A prompt-only handoff uses `Artifacts: none required` and creates no ZIP or Library file. Do not make a public link. An explicit request for a different destination takes precedence.

@@ -1,6 +1,10 @@
 # Release and migration
 
-## v0.10.0 Moya orchestration
+## v0.11.0 Prepared Dot handoffs and Chrome delivery
+
+Compare the prepared and delegated versions of the same multi-topic request. Check the diagram, complete per-session prompts, review ownership and gates, then verify one delivery and no duplicate on resume. Test an unavailable Chrome session without sending. Validate, package and compare both manifests. After an authorized update read back the existing private plugin and changed sources.
+
+## v0.10.0 Dot orchestration
 
 Check focused and parallel plans, host conflicts, blocked work, recovery, prototype gates and both lifecycle switches. Validate all ten hosts and the portable profile, then inspect the packaged orchestration reference. Source integration does not publish the plugin.
 
