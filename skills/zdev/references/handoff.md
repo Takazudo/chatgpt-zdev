@@ -1,8 +1,10 @@
 # Standalone implementation handoff
 
-For `-dots`, apply [Moya orchestration](dots.md) before host selection. Select Codex Cloud within explicit constraints, validate the graph and prepend the direct-session instructions to the completed handoff.
+For `-dots`, follow [Dot coordination](dots.md) before host selection. The current session completes the dependency graph and every standalone child and review prompt, then shows the Mermaid flow here. The Dot coordinates execution. Only `-dots -delegate` or an explicit send request adds delivery through ChatGPT in Chrome.
 
 ## Producer checklist
+
+For Dot delivery, use the ordinary template for depth and lifecycle. Complete the planning here and include a finished set of direct prompts inside one coordinator handoff. Adapt single-runner verbs to their actual owners. The one copyable block may contain multiple labeled child prompts. When an explicitly delegated plan exceeds message limits, provide the same full text as a private attachment in this chat and to the recipient. This transport exception does not change the default prompt-only storage rules. Check the diagram, each independently readable prompt, review coverage and dependencies before any transmission. Follow [delivery and receipt checks](dots.md#send-only-on-explicit-delegation) only when requested.
 
 Complete the accepted implementation brief in readable Chat and prompt text: goal, accepted UI and corrections, behavior/states, constraints and non-goals, acceptance criteria, components, dependency order, verification and actual permissions. The current ChatGPT planning session and its delegated helpers perform read-only GitHub research. Do not create or change issues, epics, labels, comments, branches, commits or PRs, close or merge anything, or initiate GitHub-write approval requests here. Prepare the tracking structure and proposed issue content in the handoff. This session boundary does not restrict the separate implementation agent: require it to establish issue tracking before implementation, as specified in [implementation tracking](implementation-tracking.md).
 
@@ -30,7 +32,7 @@ For Codex Cloud with real external inputs, include the confirmed private ChatGPT
 
 ## Copyable prompt template
 
-Replace every placeholder with actual information and omit inapplicable lines. Select exactly one merge-permission branch. Include one complete fenced text block in the final response; report saved additional artifacts and link a real artifact ZIP separately only when available. Do not save a duplicate of this prompt unless the user explicitly requests it. This template describes future work, not work already completed.
+Replace every placeholder with actual information and omit inapplicable lines. Select exactly one merge-permission branch. Unless using the long Dot attachment above, include one complete fenced text block in the final response and report saved additional artifacts and link a real artifact ZIP separately only when available. Do not save a duplicate of this prompt unless the user explicitly requests it. This template describes future work, not work already completed.
 
 ```text
 Implement <accepted goal> in <repository URL>.

@@ -1,12 +1,12 @@
 # zdev workflow contract
 
-For `-dots`, apply [Moya orchestration](dots.md) before host selection. Select Codex Cloud within explicit constraints, validate the graph and prepend the direct-session instructions to the completed handoff.
+For `-dots`, follow [Dot coordination](dots.md) before host selection. The current session completes the dependency graph and every standalone child and review prompt, then shows the Mermaid flow here. The Dot coordinates execution. Only `-dots -delegate` or an explicit send request adds delivery through ChatGPT in Chrome.
 
 ## Chat plan to a standalone implementation session
 
 The current ChatGPT planning session and every helper it delegates perform read-only GitHub research. Do not create or update issues, epics, labels, comments, branches or PRs; do not commit, push, close or merge, or initiate GitHub-write approval requests here. Return a self-contained prompt plus necessary artifacts. This is a session-specific boundary, not a prohibition on issue tracking by the separate implementing agent.
 
-Plan in the current Chat with `zdev`. Inspect repository instructions, source, issues, PRs and base SHA. Resolve ordinary choices and record assumptions, dependencies, acceptance criteria, review and verification. Use stable local task keys while planning; identify matching existing issues and prepare concrete issue content without posting it. The user starts a separate Codex, Claude Code, or Grok session, locally or in the cloud, with the final prompt. Chat does not claim to start or transform that session.
+Plan in the current Chat with `zdev`. Inspect repository instructions, source, issues, PRs and base SHA. Resolve ordinary choices and record assumptions, dependencies, acceptance criteria, review and verification. Use stable local task keys while planning; identify matching existing issues and prepare concrete issue content without posting it. By default the user starts the separate implementation session. For a Dot handoff the coordinator starts the assigned sessions after receiving the completed plan. Chat does not claim to start or transform that session.
 
 Require that implementing agent to establish tracking before changing implementation code: reuse or create one tracker for a focused task, or a parent epic plus linked sub-issues for multiple independently completable tasks. Include the full accepted requirements and keep meaningful decisions, progress, verification evidence, PR links, blockers and next actions in those issues throughout development. Close completed records according to their acceptance and integration requirements, children before parents. Follow [implementation tracking](implementation-tracking.md); issue creation is part of the requested execution, not an optional workaround or a new planning checkpoint.
 
@@ -27,6 +27,8 @@ Resolve the deduplicated allowed environment set before selecting scope using [e
 | Flag | Planning effect | Implementation handoff effect |
 |---|---|---|
 | no flag and no explicit merge instruction | Plan and record scope, dependencies, tracking structure, verification and permissions. | Establish/reuse tracking, implement and verify, keep issues updated, and leave the PR and delivery issues open pending integration. |
+| `-dots` | Plan to Codex Cloud depth here, split independent outcomes, prepare every prompt and show the flow in Mermaid. | Return the finished handoff for the user's Dot to coordinate. No automatic send or merge. |
+| `-dots -delegate` | Complete and display exactly the same plan first. | Deliver it once to the intended Dot via ChatGPT in Chrome. Verify delivery separately from execution. No additional merge, release or setup permission. |
 | `-m` / `--merge` | Record the author's explicit request to merge after development. Planning never creates PRs or merges. | Establish/reuse tracking and keep it current. Complete eligible merges under repository policy after verification, review, approvals and current-head checks, including existing automatic website/service updates triggered by merging. Close fully completed children after confirmed integration, then eligible parents. Separate deployment or release actions need their own authorization. |
 | `-is` / `--issuesweep` / `--issue-sweep` | Triage the requested backlog with a bulk checkpoint and named task groups. | Track and implement only the accepted scope in dependency order; reuse selected original issues and preserve unrelated coordination. |
 | `-isask` / `--issue-sweep-ask` | Revisit postponed candidates with the interview checkpoint; wins over `-is`. | Same tracking and implementation lifecycle for accepted scope only. |

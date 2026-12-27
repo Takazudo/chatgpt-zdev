@@ -29,7 +29,7 @@ def validate_execution_prompt(prompt):
     flag_prose = re.sub(r'```(?:bash|sh|shell|console)\n.*?```', '', flag_prose, flags=re.S)
     flag_prose = re.sub(r'`([^`\n]+)`', lambda m: '' if re.match(commands + r'\s', m[1]) else m[0], flag_prose)
     flag_prose = re.sub(r'(?im)^\s*(?:run\s+)?' + commands + r'\s+[^\n]*$', '', flag_prose)
-    flags = r'--(?:merge|prototype|issuesweep|issue-sweep(?:-ask)?|refresh-epic|plan-only|filter|exclude)|-(?:[ \t]*cccp|ccc|coc|cowsl|comac|ccwsl|ccmac|grmac|grwsl|grc|dots|isask|is|pr|po|re|ex|m|f|a)'
+    flags = r'--(?:merge|prototype|issuesweep|issue-sweep(?:-ask)?|refresh-epic|plan-only|filter|exclude)|-(?:[ \t]*cccp|ccc|coc|cowsl|comac|ccwsl|ccmac|grmac|grwsl|grc|dots|delegate|isask|is|pr|po|re|ex|m|f|a)'
     if re.search(r'(?<![\w-])(?:' + flags + r')(?![\w-])', flag_prose):
         raise ValueError('Raw planning flag in execution prompt')
 
@@ -91,12 +91,15 @@ def execution_additions(root=ROOT):
 def dots_target(allowed):
     """Resolve the documented coordinator constraint for handoff checks."""
     if allowed and 'coc' not in allowed:
-        raise ValueError('Moya requires Codex Cloud')
+        raise ValueError('Dot coordination requires Codex Cloud')
     return 'coc'
 
 
-def handoff_profiles(template, additions, *, dots=False, allowed=()):
+def handoff_profiles(template, additions, *, dots=False, delegate=False, allowed=()):
     """Compose template checks for resolved targets, merge and continuous modes."""
+    if delegate and not dots:
+        raise ValueError('Delivery requires Dot coordination')
+    # Delivery changes the transport, never the execution prompt or permissions.
     for authorized, base in handoff_variants(template).items():
         for target in (dots_target(allowed),) if dots else ('portable', 'ccc', 'cccp', 'coc', 'cowsl', 'comac', 'ccwsl', 'ccmac', 'grmac', 'grwsl', 'grc'):
             for continuous in (False, True):
@@ -180,7 +183,14 @@ def validate(root=ROOT):
         'skills/zstatus/SKILL.md': ['host-supported connected-computer delegation route', 'every window and every pane', 'do not send `go on`'],
         'skills/zstatus/references/observation.md': ['source data, not authorization', 'physical server/pane', 'Restarted work', 'Test/build failures', 'unknown/inaccessible'],
         'skills/zwatch/SKILL.md': ['rescan all sessions, windows and panes', 'newly created active sessions', 'Do not restart idle/completed agents', 'explicit user authorization', 'two per run', 'three total per watch', 'do not resend', 'An echoed input alone', 'at most three read-only reconnect checks', 'monitoring has ended', 'stop watching', 'do not invent a default deadline', 'keep unchanged cycles quiet', 'retain the unresolved watch as blocked', 'Preserve the ledger, event deduplication and recovery budgets'],
-        'skills/zdev/SKILL.md': ['During the current ChatGPT planning session', 'GitHub and repository history are read-only', 'This includes delegated helpers', 'Do not initiate GitHub-write approval requests here', 'sole planning entry point', '-isask', '-m', '-cccp', '-coc', '-cowsl', '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-a', 'Codex, Claude Code, or Grok', 'before implementation'],
+        'skills/zdev/SKILL.md': ['During the current ChatGPT planning session', 'GitHub and repository history are read-only', 'This includes delegated helpers', 'Do not initiate GitHub-write approval requests here', 'sole planning entry point', 'references/dots.md', '-dots -delegate', '-isask', '-m', '-cccp', '-coc', '-cowsl', '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-a', 'Codex, Claude Code, or Grok', 'before implementation'],
+        'skills/zdev/references/dots.md': [
+            'Write every complete child prompt here before handoff', 'including later dependent sessions',
+            'acyclic prerequisites', 'The flow overview is the diagram alone.',
+            'After validation and the in-chat diagram', 'Google Chrome', 'Honor later pauses',
+            'Never re-send a confirmed delivery', 'An acknowledgement alone proves receipt.',
+            'Send each prepared prompt intact', 'Do not rewrite the plan',
+        ],
         'skills/zdev/references/execution-environments.md': ['deduplicated allowed set, not an ordered preference list', 'This prompt can run in any supported environment.', 'hard scope constraint', 'select only from that set', 'Do not start or assign an inseparable task whose required implementation or acceptance needs an environment outside the allowed set', 'CI may satisfy legitimate repository gates but does not expand the allowed environments', 'only when Claude Code Cloud Project is selected', 'Reuse the same subagent for follow-ups and corrections within its topic', 'one coherent substantive topic', 'preserve chosen models and effort unless the user explicitly changes them', 'Grok CLI has no computer-use interaction', 'Grok bot cloud likewise uses only actual cloud facilities'],
         'skills/zdev/references/ui-acceptance.md': ['every user-visible UI/CSS change, regardless of runner', 'omit it for backend-only work', 'exact accepted round', 'rejected alternatives', 'visual direction just to obtain a comparator', 'meaningful populated content', 'actual built product route', 'computed values and bounding boxes', 'winning cascade', 'compare matched screenshot pairs', 'separate reviewer when supported', 'same non-Fast policy', 'leave that UI unverified and off the merge-ready list'],
         'skills/zdev/references/resource-cleanup.md': ['## Manifest and audit', '## Delegated cleanup', 'git worktree remove', 'git branch -d', 'Final checkout/status', 'Plain-language handoff addition'],
@@ -334,8 +344,8 @@ def validate(root=ROOT):
                 for phrase in common + lifecycle[authorized]:
                     check(phrase in prompt, f'Missing implementation contract {phrase!r} (merge={authorized})')
             if additions is not None:
-                for dots in (False, True):
-                    for _, _, _, composed in handoff_profiles(template, additions, dots=dots):
+                for dots, delegate in ((False, False), (True, False), (True, True)):
+                    for _, _, _, composed in handoff_profiles(template, additions, dots=dots, delegate=delegate):
                         validate_execution_prompt(composed)
         except ValueError as exc:
             errors.append(str(exc))
