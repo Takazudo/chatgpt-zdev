@@ -34,3 +34,6 @@ id_ed25519
 *.tfvars.json
 service-account.json
 service_account.json
+
+# Private installed-package companion
+/skills/zfullbump/references/fleet.md

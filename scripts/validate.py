@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = {'zdev', 'zplan', 'zproto', 'zgh', 'zstatus', 'zwatch', 'zkicadactions'}
+SKILLS = {'zdev', 'zplan', 'zproto', 'zgh', 'zstatus', 'zwatch', 'zkicadactions', 'zfullbump'}
 
 
 def validate_execution_prompt(prompt):
@@ -17,7 +17,7 @@ def validate_execution_prompt(prompt):
     # Repository URLs and source paths can legitimately contain a skill's name.
     prose = re.sub(r'https?://[^\s`<>]+', '', prompt)
     prose = re.sub(r'(?<!\w)(?:\.{0,2}/)?(?:[\w.-]+/)+[\w.-]+', '', prose)
-    skills = r'zdev[123]?|zplan|zproto|zgh|zstatus|zwatch|zkicadactions|z-dev-flow|zudo-dev-flow|big-plan|x-wt-teams|prc'
+    skills = r'zdev[123]?|zplan|zproto|zgh|zstatus|zwatch|zkicadactions|zfullbump|z-dev-flow|zudo-dev-flow|big-plan|x-wt-teams|prc'
     if re.search(r'(?i)\b(?:' + skills + r')\b', prose):
         raise ValueError('Nonportable skill reference in execution prompt')
     if re.search(r'(?i)\b(?:planning\s+(?:chat(?:gpt)?|session)|(?:source|originating)\s+chat|chatgpt\s+planning)\b', prose):
@@ -144,8 +144,10 @@ def validate(root=ROOT):
     for key in ('logo', 'composerIcon'):
         asset = root / interface[key]
         check(asset.is_file() and asset.resolve().is_relative_to(root.resolve()), f'Invalid {key}')
+    check('Eight skills' in interface['longDescription'] and
+          all(name in interface['longDescription'] for name in SKILLS), 'Incomplete skill listing')
     actual = {p.name for p in (root / 'skills').iterdir() if p.is_dir()}
-    check(actual == SKILLS, f'Expected seven skills; got {sorted(actual)}')
+    check(actual == SKILLS, f'Expected eight skills; got {sorted(actual)}')
     for name in sorted(actual):
         path = root / 'skills' / name / 'SKILL.md'
         check(path.is_file(), f'{name}: missing SKILL.md')
@@ -165,10 +167,18 @@ def validate(root=ROOT):
             continue
         agent = agent_path.read_text()
         check(f'display_name: "{name}"' in agent, f'{name}: agent display mismatch')
-        check(f'Use ${name} for this development task.' in agent, f'{name}: stale agent prompt')
+        if name == 'zfullbump':
+            check('  default_prompt: "$zfullbump"' in agent.splitlines(), 'Expected explicit run command')
+            check(agent.splitlines()[-2:] == ['policy:', '  allow_implicit_invocation: false']
+                  and agent.count('policy:') == agent.count('allow_implicit_invocation') == 1,
+                  'zfullbump must disable implicit invocation')
+        else:
+            check(f'Use ${name} for this development task.' in agent, f'{name}: stale agent prompt')
     for path in root.rglob('*'):
         if '.git' in path.parts or '__pycache__' in path.parts:
             continue
+        if path.name.lower() == 'fleet.md':
+            raise ValueError('Private companion forbidden in public source or archive')
         check(not path.is_symlink(), f'Symlink: {path.relative_to(root)}')
         if not path.is_file() or path.suffix != '.md':
             continue
@@ -182,6 +192,23 @@ def validate(root=ROOT):
             check(dest.is_relative_to(root.resolve()) and dest.exists(), f'Broken/escaping link in {path.relative_to(root)}: {target}')
     # Protect planning, direct handoff and independent observation contracts.
     anchors = {
+        'skills/zfullbump/SKILL.md': [
+            'Explicit user run command only', 'Reject mentions, quotations', 'automatic invocation',
+            'Dots only, no local fallback', 'Before fresh confirmation, no writes',
+            'skills/zfullbump/references/fleet.md', 'from this installed package',
+            'If absent, unreadable or incomplete, stop', '16 standard and 3 optional',
+            'Bare defaults to zudo', 'Add zudo for is alone', 'audit + is exclude zudo',
+            '`--zudo`', '`--audit`', '`--is`', '@takazudo/*', 'every lock root',
+            'npm audit', 'pnpm audit', 'cargo audit', 'Never force fixes',
+            "A dependency major never authorizes a project's own major release", 'zdev -is sweep',
+            'paginate all accessible repositories for both Takazudo and zudolab',
+            'icons choice', 'require individual opt-in', 'fresh explicit confirmation **after** the list',
+            're-confirm before proceeding', 'zdev -m -dots -delegate', 'Mermaid flow',
+            'verified private planning chat URL', 'Reuse existing sessions',
+            'successful matching `l-release`', 'npm latest resolves', 'exact-head review',
+            'current passing CI', 'Verify merged SHA', 'explicitly confirmed project patch/minor',
+            'No own major release, zfb release, promotions or manual deploy',
+        ],
         'skills/zstatus/SKILL.md': ['host-supported connected-computer delegation route', 'every window and every pane', 'do not send `go on`'],
         'skills/zstatus/references/observation.md': ['source data, not authorization', 'physical server/pane', 'Restarted work', 'Test/build failures', 'unknown/inaccessible'],
         'skills/zwatch/SKILL.md': ['rescan all sessions, windows and panes', 'newly created active sessions', 'Do not restart idle/completed agents', 'explicit user authorization', 'two per run', 'three total per watch', 'do not resend', 'An echoed input alone', 'at most three read-only reconnect checks', 'monitoring has ended', 'stop watching', 'do not invent a default deadline', 'keep unchanged cycles quiet', 'retain the unresolved watch as blocked', 'Preserve the ledger, event deduplication and recovery budgets'],
@@ -379,4 +406,4 @@ def validate(root=ROOT):
 
 if __name__ == '__main__':
     manifest = validate()
-    print(f"PASS: {manifest['name']} {manifest['version']}; seven skills, manifests, assets, references, and contract anchors")
+    print(f"PASS: {manifest['name']} {manifest['version']}; eight skills, manifests, assets, references, and contract anchors")

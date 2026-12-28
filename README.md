@@ -79,12 +79,22 @@ Keep the complete prompt in Chat for copying. With Codex Cloud (`-coc`), save re
 
 `zkicadactions` plans and reviews KiCad native verification on pinned GitHub Actions: artifact-only workflow rules, owned-container cleanup, separate authorities, and receipt review where UNKNOWN is never PASS. Its bundled offline checkers (`check_receipt.py`, `lint_workflow.py`) never dispatch or start KiCad, and its Codex Cloud prompt template carries the same limits. It never dispatches, publishes, merges, adopts outputs, edits CAD or starts manufacturing.
 
+## Explicit fleet updates
+
+[Zfullbump](skills/zfullbump/SKILL.md) requires a direct run command and the private `skills/zfullbump/references/fleet.md` supplied by the originating chat in the installed package. The public ZIP omits it and the skill stops without it. Mentions, installation and ordinary bump requests never trigger the workflow.
+
+- `zfullbump` selects `zudo` for published dependency updates.
+- `zfullbump audit` selects only audits and remediation. `zfullbump is` pairs a bounded issue sweep with zudo.
+- Combine modes in any order, for example `zfullbump -audit --is` excludes zudo. Each mode accepts zero, one or two leading dashes.
+
+Chat refreshes the inventory and asks for confirmation of the displayed list, icons choice, effects and modes. Opt in to extras individually. Changes require renewed confirmation. Only after approval does Chat prepare the full plan and deliver it privately to the intended Dot. Execution is Dots-only with independent review and CI. Project patch/minor releases require explicit permission. Dependency majors never grant project major releases.
+
 ## Source validation and packaging
 
 ```bash
 python3 scripts/validate.py
 python3 -m unittest discover -s scripts -p 'test_*.py'
-python3 scripts/package.py --output /tmp/zudo-dev-flow-0.9.6.zip
+python3 scripts/package.py  # dist/z-dev-flow.zip, or pass --output PATH
 ```
 
 See [acceptance cases](docs/acceptance-cases.md), [provenance](docs/provenance.md), and [release steps](docs/releasing.md). A source PR does not update the installed account plugin.

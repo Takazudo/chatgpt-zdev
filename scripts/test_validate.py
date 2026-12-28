@@ -4,6 +4,8 @@ import re
 import shutil
 import tempfile
 import unittest
+import zipfile
+from package import build
 from pathlib import Path
 from validate import (ROOT, execution_additions, handoff_profiles, handoff_variants,
                       validate, validate_codex_prompt, validate_execution_prompt)
@@ -37,12 +39,47 @@ class ValidationTests(unittest.TestCase):
         self.assertFalse((self.root / 'skills/zdev2').exists())
         self.assertFalse((self.root / 'skills/zdev1').exists())
 
+    def test_fullbump_requires_explicit_invocation(self):
+        self.mutate_and_reject('skills/zfullbump/agents/openai.yaml',
+                               'allow_implicit_invocation: false',
+                               'allow_implicit_invocation: true', 'disable implicit invocation')
+        with self.assertRaisesRegex(ValueError, 'Nonportable skill'):
+            validate_execution_prompt('Use zfullbump to complete the update.')
+
+    def test_fullbump_missing_guards(self):
+        for guard in ('Reject mentions, quotations', 'no local fallback',
+                      'If absent, unreadable or incomplete, stop',
+                      'Before fresh confirmation, no writes', 'require individual opt-in',
+                      're-confirm before proceeding', 'Never force fixes',
+                      'successful matching `l-release`', 'npm latest resolves',
+                      'exact-head review', 'explicitly confirmed project patch/minor'):
+            with self.subTest(guard=guard):
+                self.mutate_and_reject('skills/zfullbump/SKILL.md', guard, '',
+                                       'Missing contract anchor')
+
+    def test_fullbump_public_archive(self):
+        output = self.root.parent / 'public.zip'
+        build(output, self.root)
+        prefix = 'z-dev-flow/skills/zfullbump/'
+        with zipfile.ZipFile(output) as archive:
+            self.assertIn(prefix + 'SKILL.md', archive.namelist())
+            self.assertIn(b'allow_implicit_invocation: false',
+                          archive.read(prefix + 'agents/openai.yaml'))
+            self.assertNotIn(prefix + 'references/fleet.md', archive.namelist())
+        companion = self.root / 'skills/zfullbump/references/fleet.md'
+        companion.parent.mkdir(exist_ok=True)
+        companion.touch()
+        blocked = self.root.parent / 'blocked.zip'
+        with self.assertRaisesRegex(ValueError, 'Private companion'):
+            build(blocked, self.root)
+        self.assertFalse(blocked.exists())
+
     def test_retired_skill_is_rejected(self):
         for retired in ('zdev1', 'zdev2'):
             with self.subTest(retired=retired):
                 path = self.root / 'skills' / retired
                 path.mkdir()
-                with self.assertRaisesRegex(ValueError, 'Expected seven skills'):
+                with self.assertRaisesRegex(ValueError, 'Expected eight skills'):
                     validate(self.root)
                 path.rmdir()
 

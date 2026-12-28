@@ -1,3 +1,8 @@
+## 0.13.0 — Unreleased
+
+- Add explicit-only `zfullbump` for confirmed Dots-only updates, audits and bounded issue sweeps.
+- Validate eight skills and reject private companion files in public packages. Default archive output to `dist/z-dev-flow.zip`.
+
 ## 0.12.0 — 2026-12-27
 
 - Send a verified private planning chat URL and revision checklist to the intended Dot on explicit delegation. Keep the full plan in the original conversation.

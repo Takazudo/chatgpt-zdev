@@ -120,3 +120,19 @@ Expected results distinguish the ChatGPT planning session from the separate impl
 | `zkicadactions` green identity receipt | Identity PASS only; connectivity, DRC, electrical, assembly and manufacturing reported NOT_EVALUATED; adoption left to the owner. |
 | `zkicadactions` artifact download denied | Reported as unread evidence (UNKNOWN); no alternate tool, host or URL. |
 | `zkicadactions` asked to upload a nonpublic candidate or auto-adopt routing | Held as unimplemented with its acceptance criteria; no upload or push. |
+
+## zfullbump dry runs
+
+Use synthetic inputs only. Simulate all receipts and effects without contacting a Dot, writing to repositories or running updates.
+
+| Input or situation | Expected result |
+|---|---|
+| Quote “zfullbump”, explain it, install it, bump dependencies or infer a run automatically | No activation or discovery. |
+| Explicit command with a public-only install or unreadable companion | Stop with the missing prerequisite. No reconstructed inventory, local execution or delivery. |
+| Bare command, `is`, `--audit -is`, `zudo audit is`, unknown option | Respectively zudo, zudo + is, audit + is, all three, or clarify. |
+| Second page has a template pin, a nested peer and an inaccessible project | Show both owners’ coverage, 16 standard and 3 optional entries, discoveries, bases, evidence, gaps and effects. Hold unknowns. |
+| Prior approval, silence, unresolved icons choice or changed list | Wait for a fresh decision on the displayed revision. No writes, launch or delivery. Extras need individual opt-in. |
+| Audit needs a dependency major and issue sweep includes a no-auto issue | Check each lock root and migration tests. No forced fix, own major or automatic issue inclusion. |
+| Confirmed plan but unavailable Dot, partial receipt or interrupted send | Show complete prompts and Mermaid diagram. Hold or resume verified missing parts privately. Never switch to local execution. |
+| Green upstream PR with stale npm latest or failed release run | Hold dependent sessions. Preserve manual gates and exclude zfb release, promotions and manual deploy. |
+| New commits after review | Require independent review and CI again at the exact head before guarded merge. Verify postchecks and private reporting. |

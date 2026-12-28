@@ -39,6 +39,8 @@ def is_sensitive_path(path: str) -> bool:
         return True
 
     name = parts[-1]
+    if parts[-3:] == ["zfullbump", "references", "fleet.md"]:
+        return True
     if name in PRIVATE_FILENAMES:
         return True
     if name == ".env" or name.endswith(".env"):
