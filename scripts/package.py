@@ -10,6 +10,7 @@ from validate import ROOT, validate
 
 
 def build(output, root=ROOT):
+    root = root.resolve()
     manifest = validate(root)
     output = output.resolve()
     selected = [root / x for x in ('plugin.json', '.codex-plugin/plugin.json', 'README.md', 'CHANGELOG.md')]

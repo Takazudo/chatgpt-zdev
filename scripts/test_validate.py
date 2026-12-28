@@ -1,7 +1,10 @@
 """Regression checks for planning boundaries and standalone execution prompts."""
 import json
+import os
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -77,6 +80,26 @@ class ValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Private companion'):
             build(blocked, self.root)
         self.assertFalse(blocked.exists())
+
+    def test_package_with_symlinked_tmpdir(self):
+        # Start a fresh interpreter so tempfile picks up the alias (like /var on macOS).
+        alias = self.root.parent / 'tmp-alias'
+        target = self.root.parent / 'real-tmp'
+        target.mkdir()
+        alias.symlink_to(target, target_is_directory=True)
+        subprocess.run(
+            [sys.executable, '-m', 'unittest', 'test_validate.ValidationTests.test_fullbump_public_archive'],
+            cwd=ROOT / 'scripts', env=dict(os.environ, TMPDIR=str(alias)), check=True,
+        )
+
+    def test_package_rejects_symlink_entry(self):
+        outside = self.root.parent / 'outside.txt'
+        outside.write_text('synthetic fixture')
+        (self.root / 'assets/escape.txt').symlink_to(outside)
+        output = self.root.parent / 'unsafe.zip'
+        with self.assertRaisesRegex(ValueError, 'Symlink: assets/escape.txt'):
+            build(output, self.root)
+        self.assertFalse(output.exists())
 
     def test_retired_skill_is_rejected(self):
         for retired in ('zdev1', 'zdev2'):
