@@ -17,6 +17,7 @@ SCRIPT = Path(__file__).with_name("check_sensitive_paths.py")
 class SensitivePathRulesTest(unittest.TestCase):
     def test_rejects_private_file_patterns(self):
         for path in (
+            "skills/zfullbump/references/fleet.md",
             ".env",
             ".env.production",
             "nested/.env.local",

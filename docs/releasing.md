@@ -1,5 +1,9 @@
 # Release and migration
 
+## v0.13.0 Explicit fleet updates
+
+Validate both manifests and all eight skills. Run the offline tests, sensitive path checks and Gitleaks. Build the public ZIP and verify that the new skill and disabled implicit invocation policy are present and the private companion is absent. Only the originating chat supplies the companion in the private installed package. Keep it out of source, build outputs and logs. Test missing-input behavior without launching a run.
+
 ## v0.12.0 Private planning links
 
 Check a normal conversation and a project redirect with the same ID. Verify the correct final revision is visible, the URL stays in the private coordinator message and the handoff remains standalone. Exercise an inaccessible plan, an expired worker download and an interrupted send without creating duplicate work. Use dry runs unless a real delivery is requested. Validate, run tests, package and compare the manifests and files. After integration, update the existing private plugin and read back its release and sources.

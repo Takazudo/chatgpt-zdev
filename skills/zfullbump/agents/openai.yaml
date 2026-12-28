@@ -1,0 +1,6 @@
+interface:
+  display_name: "zfullbump"
+  short_description: "Confirm a Dots-only dependency update"
+  default_prompt: "$zfullbump"
+policy:
+  allow_implicit_invocation: false
