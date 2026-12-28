@@ -132,6 +132,9 @@ Use synthetic inputs only. Simulate all receipts and effects without contacting 
 | Bare command, `is`, `--audit -is`, `zudo audit is`, unknown option | Respectively zudo, zudo + is, audit + is, all three, or clarify. |
 | Second page has a template pin, a nested peer and an inaccessible project | Show both owners’ coverage, 16 standard and 3 optional entries, discoveries, bases, evidence, gaps and effects. Hold unknowns. |
 | Prior approval, silence, unresolved icons choice or changed list | Wait for a fresh decision on the displayed revision. No writes, launch or delivery. Extras need individual opt-in. |
+| `zfullbump audit` with a dependency major available | Show default agent judgment in confirmation. Allow a tested bump or justified deferral. No automatic extra migration effort. |
+| `zfullbump --audit is major も頑張って` | Show explicit extra effort for audit targets with is and no zudo. After approval, include migration attempts, peer alignment, rebuilds and extra regression tests in the prompts. No forced fixes or project major publishing. |
+| Add the modifier after confirmation or use it without audit | Reconfirm revised effort before continuing, or clarify missing audit before inspection. |
 | Audit needs a dependency major and issue sweep includes a no-auto issue | Check each lock root and migration tests. No forced fix, own major or automatic issue inclusion. |
 | Confirmed plan but unavailable Dot, partial receipt or interrupted send | Show complete prompts and Mermaid diagram. Hold or resume verified missing parts privately. Never switch to local execution. |
 | Green upstream PR with stale npm latest or failed release run | Hold dependent sessions. Preserve manual gates and exclude zfb release, promotions and manual deploy. |

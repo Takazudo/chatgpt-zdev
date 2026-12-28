@@ -51,6 +51,10 @@ class ValidationTests(unittest.TestCase):
                       'If absent, unreadable or incomplete, stop',
                       'Before fresh confirmation, no writes', 'require individual opt-in',
                       're-confirm before proceeding', 'Never force fixes',
+                      'By default, use agent judgment on dependency majors',
+                      'Only this explicit request triggers extra effort',
+                      'For each audit target show the dependency major effort',
+                      'Include the confirmed audit effort in each applicable prompt',
                       'successful matching `l-release`', 'npm latest resolves',
                       'exact-head review', 'explicitly confirmed project patch/minor'):
             with self.subTest(guard=guard):

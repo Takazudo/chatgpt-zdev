@@ -85,6 +85,7 @@ Keep the complete prompt in Chat for copying. With Codex Cloud (`-coc`), save re
 
 - `zfullbump` selects `zudo` for published dependency updates.
 - `zfullbump audit` selects only audits and remediation. `zfullbump is` pairs a bounded issue sweep with zudo.
+- Audit leaves dependency majors to agent judgment. Explicitly request extra migration and regression work with `zfullbump audit major も頑張って`. Confirm the effort per target.
 - Combine modes in any order, for example `zfullbump -audit --is` excludes zudo. Each mode accepts zero, one or two leading dashes.
 
 Chat refreshes the inventory and asks for confirmation of the displayed list, icons choice, effects and modes. Opt in to extras individually. Changes require renewed confirmation. Only after approval does Chat prepare the full plan and deliver it privately to the intended Dot. Execution is Dots-only with independent review and CI. Project patch/minor releases require explicit permission. Dependency majors never grant project major releases.
