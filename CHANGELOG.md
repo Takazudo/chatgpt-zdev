@@ -1,3 +1,8 @@
+## 0.14.0 — Unreleased
+
+- Validate the private fleet against declared groups and identities and preserve owner exclusions.
+- Confirm one-run consumer corrections and scoped upstream issue reporting, including separate consumer name approval.
+
 ## 0.13.0 — Unreleased
 
 - Add explicit-only `zfullbump` for confirmed Dots-only updates, audits and bounded issue sweeps.

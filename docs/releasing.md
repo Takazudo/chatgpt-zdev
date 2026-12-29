@@ -1,5 +1,9 @@
 # Release and migration
 
+## v0.14.0 Fleet validation and package reports
+
+Review the synthetic inventory, disclosure and one-run cases in [acceptance cases](acceptance-cases.md). Check both manifests, eight skills, explicit invocation and an unchanged public skill file inventory. Validate the public archive without private inputs. Keep the installed companion separate.
+
 ## v0.13.0 Explicit fleet updates
 
 Validate both manifests and all eight skills. Run the offline tests, sensitive path checks and Gitleaks. Build the public ZIP and verify that the new skill and disabled implicit invocation policy are present and the private companion is absent. Only the originating chat supplies the companion in the private installed package. Keep it out of source, build outputs and logs. Test missing-input behavior without launching a run.

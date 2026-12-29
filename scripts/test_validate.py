@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from check_sensitive_paths import is_sensitive_path
 from package import build
 from pathlib import Path
 from validate import (ROOT, execution_additions, handoff_profiles, handoff_variants,
@@ -64,12 +65,38 @@ class ValidationTests(unittest.TestCase):
                 self.mutate_and_reject('skills/zfullbump/SKILL.md', guard, '',
                                        'Missing contract anchor')
 
+    def test_fullbump_inventory_and_scope(self):
+        skill = 'skills/zfullbump/SKILL.md'
+        self.mutate_and_reject(skill, '## Resolve modes', 'Require 7 standard entries.',
+                               'Fixed fleet size')
+        for guard in ('Match each count to its complete list',
+                      'exactly one membership per identity across groups',
+                      'Compare exact sets against all explicit inclusions and exclusions',
+                      'Stop before handoff or execution on malformed input',
+                      'Owner exclusions and archived repositories are read-only',
+                      'Confirm each correction per project',
+                      'Never carry corrections into another run',
+                      'Bump or sweep permission alone grants no upstream write',
+                      'Anonymize the consumer by default',
+                      'owner explicitly approves that exact name',
+                      'even for a private consumer', 'Never publish private source',
+                      'Issue authority grants no upstream code changes'):
+            with self.subTest(guard=guard):
+                self.mutate_and_reject(skill, guard, '', 'Missing contract anchor')
+
     def test_fullbump_public_archive(self):
         output = self.root.parent / 'public.zip'
         build(output, self.root)
         prefix = 'z-dev-flow/skills/zfullbump/'
         with zipfile.ZipFile(output) as archive:
-            self.assertIn(prefix + 'SKILL.md', archive.namelist())
+            names = archive.namelist()
+            self.assertEqual({name for name in names if name.startswith(prefix)},
+                             {prefix + 'SKILL.md', prefix + 'agents/openai.yaml'})
+            self.assertEqual([name for name in names if is_sensitive_path(name)], [])
+            self.assertEqual(sum(name.endswith('/SKILL.md') for name in names), 8)
+            for path in ('plugin.json', '.codex-plugin/plugin.json'):
+                manifest = json.loads(archive.read('z-dev-flow/' + path))
+                self.assertEqual(manifest['version'], '0.14.0')
             self.assertIn(b'allow_implicit_invocation: false',
                           archive.read(prefix + 'agents/openai.yaml'))
             self.assertNotIn(prefix + 'references/fleet.md', archive.namelist())
