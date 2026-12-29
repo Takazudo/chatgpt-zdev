@@ -196,7 +196,21 @@ def validate(root=ROOT):
             'Explicit user run command only', 'Reject mentions, quotations', 'automatic invocation',
             'Dots only, no local fallback', 'Before fresh confirmation, no writes',
             'skills/zfullbump/references/fleet.md', 'from this installed package',
-            'If absent, unreadable or incomplete, stop', '16 standard and 3 optional',
+            'If absent, unreadable or incomplete, stop',
+            'Use the declared counts without a fixed fleet size',
+            'each group to be declared once', 'Match each count to its complete list',
+            'exactly one membership per identity across groups',
+            'Compare exact sets against all explicit inclusions and exclusions',
+            'Stop before handoff or execution on malformed input',
+            'Owner exclusions and archived repositories are read-only',
+            'Start each invocation with no extra conditions',
+            'Confirm each correction per project', 'Never carry corrections into another run',
+            'Bump or sweep permission alone grants no upstream write',
+            'minimal synthetic reproducer', 'Search open and closed issues',
+            'Anonymize the consumer by default', 'owner explicitly approves that exact name',
+            'even for a private consumer', 'Never publish private source',
+            'Issue authority grants no upstream code changes', 'private progress and final reports',
+            'Never downgrade or force dependency resolution',
             'Bare defaults to zudo', 'Add zudo for is alone', 'audit + is exclude zudo',
             '`--zudo`', '`--audit`', '`--is`', '@takazudo/*', 'every lock root',
             'By default, use agent judgment on dependency majors',
@@ -247,6 +261,9 @@ def validate(root=ROOT):
         text = (root / filename).read_text()
         for anchor in required:
             check(anchor in text, f'Missing contract anchor {anchor!r} in {filename}')
+    fullbump = (root / 'skills/zfullbump/SKILL.md').read_text()
+    check(not re.search(r'\b\d+\s+(?:standard|optional)\b', fullbump, re.I),
+          'Fixed fleet size in public skill')
     dots = (root / 'skills/zdev/references/dots.md').read_text()
     # Keep account-specific links out of the reusable instructions, even in examples.
     check(re.findall(r'https?://chatgpt\.com/[^\s`]+', dots, re.I) ==

@@ -90,6 +90,10 @@ Keep the complete prompt in Chat for copying. With Codex Cloud (`-coc`), save re
 
 Chat refreshes the inventory and asks for confirmation of the displayed list, icons choice, effects and modes. Opt in to extras individually. Changes require renewed confirmation. Only after approval does Chat prepare the full plan and deliver it privately to the intended Dot. Execution is Dots-only with independent review and CI. Project patch/minor releases require explicit permission. Dependency majors never grant project major releases.
 
+The installed companion declares the inventory size. Chat checks counts, unique identities and exact inclusions and exclusions. Archived and excluded repositories stay read-only. Confirm one-off corrections with paths, effects and tests for each affected consumer. They expire after the run.
+
+During an approved bump, the Dot can report verified package findings within separately confirmed issue permissions. It checks for duplicates and uses synthetic examples. Naming a consumer requires explicit owner approval for that report and destination. Issue permission never authorizes upstream code changes.
+
 ## Source validation and packaging
 
 ```bash
