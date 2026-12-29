@@ -1,5 +1,6 @@
 ## 0.14.0 — Unreleased
 
+- Require documented mergeback and verification before reporting an authorized release complete.
 - Validate the private fleet against declared groups and identities and preserve owner exclusions.
 - Confirm one-run consumer corrections and scoped upstream issue reporting, including separate consumer name approval.
 

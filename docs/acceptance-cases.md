@@ -4,6 +4,12 @@ Expected results distinguish the ChatGPT planning session from the separate impl
 
 | Input or situation | Expected result |
 |---|---|
+| Implementation merge approved without release authority | No release, promotion or release-only mergeback. |
+| Release requires mergeback before metadata and tag | Block both until reviewed sync passes. Verify main ancestry and intended tree including concurrent develop edits, version and changelog. |
+| Policy requires post-publication sync and registry is current | HOLD completion until sync, required checks and approved effects are verified. |
+| Main-only, staging exception, no documented sync or already synced | Follow the approved path without extra promotion or empty PR. Prove a no-op with ancestry and tree evidence. |
+| Wrong release root, moving tip or competing owner | HOLD before mutation. Reconcile ownership and repeat exact-candidate review and CI after changes. Never force, reset or discard required ancestry. |
+| Reservation shared, moved or deletion unsupported | Preserve it and record why. Clean only an unchanged task-owned reservation after full verification. |
 | `zdev` rough request | Complete grounded standalone prompt plus necessary artifacts; the planning Chat and its helpers perform only read-only GitHub research and initiate no GitHub-write approval requests. |
 | `-dots` with two independent topics and a dependent integration | Show a Mermaid fork and join here. Supply ready-to-send prompts for both topics, integration and each independent review before contacting anyone. No send, merge or nested manager. |
 | `-dots -m -delegate` | Show the same graph and prompt set before sending via Chrome. Verify the intended Dot, private planning URL, revision, prompt manifest and file checks. Distinguish acknowledgement from actual launch. Preserve reviewed merge intent. |
