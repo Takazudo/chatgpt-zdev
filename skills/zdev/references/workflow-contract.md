@@ -60,6 +60,15 @@ After the final merge/hold decision, require the separate implementation agent t
 
 If a resource base PR already exists, inspect it and specify whether to adopt and update it; avoid duplicate PRs. Lasting files move into production locations and temporary resource paths are removed before merge. Link existing durable resources directly. Keep oversized generated files local/ignored; never use Git LFS. Do not infer permission to message people outside the requested GitHub workflow.
 
+### Release completion
+
+Only for a separately authorized release, include the repository’s full sequence in the handoff. Implementation merge permission alone grants no release or promotion. Keep branch policy, settings, deployment permissions and manual gates intact.
+
+1. Verify the repository and release root, current instructions and automation, live branch SHAs and ancestry. Reconcile open PRs, runs, reservations and active owners. For develop → main workflows requiring main → develop mergeback (back-sync), schedule it exactly where prescribed, including **before** metadata or tagging when required, or after publication when specified. Honor approved main-only and staging exceptions. Never invent a sync or promotion. Document an already satisfied sync with ancestry and content evidence.
+2. For a required sync, reuse matching work or prepare a normal merge under repository protections. Prefer a merge commit to preserve ancestry. Never squash or rebase away required history, force push or reset. Obtain independent review and required CI on the exact candidate. Recheck both tips and ownership immediately before authorized integration. On root mismatch, conflict, changed head or uncertain ownership, HOLD and reconcile before proceeding. Repeat review and checks on any new candidate.
+3. Verify the released main SHA is an ancestor of the synced develop tip and inspect the resulting tree, version, changelog and preservation of concurrent develop changes against policy. Verify required CI, publication and approved automatic effects at their prescribed stages. Record completion only after the entire applicable cycle passes. Otherwise report HOLD with verified SHAs, the failed or missing step and the next safe action.
+4. Only after verification, remove a temporary reservation if uniquely owned by this task and still at its recorded SHA. Leave shared or changed refs intact. Record cleanup or the specific reason it remains, including unsupported deletion.
+
 ## Observation routes
 
 `zstatus` is one read-only inventory; `zwatch` observes active Codex/Claude Code runs for the user-requested lifetime through available supervised execution. Follow [the observation contract](../../zstatus/references/observation.md) and [watch lifecycle](../../zwatch/SKILL.md). These are independent of planning and grant no authority to answer agent questions or resume agents.
