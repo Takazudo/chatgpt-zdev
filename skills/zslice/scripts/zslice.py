@@ -203,9 +203,35 @@ def build(manifest, out, studio=None):
     return results
 
 
+def validate_index(data):
+    """Reject JSON type mismatches before Python can equate true, 1 and 1.0."""
+    def counts(record):
+        for key in ("objects", "plates"):
+            value = record[key]
+            require(type(value) is int and value > 0, f"invalid index {key} count")
+
+    require(isinstance(data, dict) and set(data) == {"objects", "plates", "files"},
+            "invalid index fields")
+    counts(data)
+    require(isinstance(data["files"], list) and data["files"], "invalid index files")
+    fields = {"case", "file", "case_range", "objects", "plates", "sha256"}
+    for row in data["files"]:
+        require(isinstance(row, dict) and set(row) == fields, "invalid index file fields")
+        counts(row)
+        require(all(isinstance(row[k], str) and row[k] for k in ("case", "file", "sha256")),
+                "invalid index file strings")
+        require(re.fullmatch(r"[0-9a-f]{64}", row["sha256"]), "invalid index digest")
+        span = row["case_range"]
+        require(isinstance(span, list) and len(span) == 2
+                and all(type(n) is int and n > 0 for n in span)
+                and span[1] - span[0] + 1 == row["plates"] <= MAX_PLATES,
+                "invalid index case_range")
+
+
 def verify_set(manifest, index):
     """Derive expected membership independently of the supplied receipts."""
     supplied = parse(index.read_bytes())
+    validate_index(supplied)
     with tempfile.TemporaryDirectory() as tmp:
         expected_dir = Path(tmp) / "expected"
         build(manifest, expected_dir)

@@ -122,6 +122,48 @@ class ProjectTests(unittest.TestCase):
                 names.extend(o["name"] for plate in report["plates"] for o in plate["objects"])
             self.assertEqual(names, [f"body-board-panel.{i+1}" for i in range(qty)])
 
+            if qty == 37:
+                index["files"][1]["plates"] = True
+                (out / "index.json").write_text(json.dumps(index))
+                bad = subprocess.run(
+                    cli + ["verify-set", "--manifest", self.src, "--index", out / "index.json"],
+                    capture_output=True, check=False,
+                )
+                self.assertEqual(bad.returncode, 2)
+                self.assertIn(b"invalid index plates count", bad.stderr)
+
+    def test_strict_index_types(self):
+        self.large_board(1)
+        self.make()
+        path = self.out / "index.json"
+        data = json.loads(path.read_text())
+        self.assertEqual(zslice.verify_set(self.src, path), data)
+        row = data["files"][0]
+        span = row["case_range"]
+        for record, key in [(data, "objects"), (data, "plates"), (row, "objects"),
+                            (row, "plates"), (span, 0), (span, 1)]:
+            for bad in (True, False, 1.0, 1.5, "1", None, [], {}, 0, -1):
+                with self.subTest(key=key, bad=bad), self.assertRaisesRegex(ValueError, "index"):
+                    record[key] = bad
+                    path.write_text(json.dumps(data))
+                    zslice.verify_set(self.src, path)
+            record[key] = 1
+
+    def test_index_structure(self):
+        self.large_board(1)
+        self.make()
+        data = json.loads((self.out / "index.json").read_text())
+        row = data["files"][0]
+        for bad in (None, [], {}, dict(data, extra=0), dict(data, files=None),
+                    dict(data, files=[]), dict(data, files={}), dict(data, files=[None])):
+            with self.assertRaisesRegex(ValueError, "index"):
+                zslice.validate_index(bad)
+        for bad in ({}, dict(row, extra=0), dict(row, case=True), dict(row, file=[]),
+                    dict(row, sha256=1), dict(row, sha256="bad"), dict(row, case_range="11"),
+                    dict(row, case_range=[1]), dict(row, case_range=[1, 1, 1])):
+            with self.assertRaisesRegex(ValueError, "index"):
+                zslice.validate_index(dict(data, files=[bad]))
+
     def test_reject_oversized_project(self):
         self.large_board(37)
         parts = zslice.load(self.src)[0]["Example"]["body", "board"]
