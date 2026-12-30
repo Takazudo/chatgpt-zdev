@@ -22,6 +22,17 @@ A personal ChatGPT plugin for repository-grounded development planning in Chat, 
 
 The ChatGPT planning session and every delegated helper use GitHub read-only. They prepare the prompt, proposed tracking structure and necessary artifacts without creating or changing issues, epics, labels, comments, branches, commits or PRs, closing or merging anything, or initiating GitHub-write approval requests. Explicit standalone GitHub management requests are separate from this planning facade.
 
+## Generate editable H2D projects
+
+The nine skills include [zslice](skills/zslice/SKILL.md), a direct, explicit command independent of planning. Run `zslice` with millimeter meshes and a [manifest](skills/zslice/references/manifest.md). The bundled Python CLI needs no external input template.
+
+```bash
+python3 skills/zslice/scripts/zslice.py build --manifest skills/zslice/fixtures/parts.json --out out
+python3 skills/zslice/scripts/zslice.py verify --project out/Example.3mf
+```
+
+The example creates four plates covering five parts. Open `out/Plates.html` to inspect the top views. The ZIP includes the editable project, reports and reproducible sources. Add [Studio verification](skills/zslice/references/studio.md) for measured times, mass and toolpath checks. No physical print is authorized.
+
 ## Execution environments
 
 | Flag | Execution environment |

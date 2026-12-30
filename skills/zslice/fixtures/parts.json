@@ -1,0 +1,53 @@
+{
+  "units": "mm",
+  "items": [
+    {
+      "id": "panel",
+      "case": "Example",
+      "path": "tile.json",
+      "qty": 2,
+      "group": "body",
+      "material": "board",
+      "support": false,
+      "orientation": "auto",
+      "protected_holes": [],
+      "split_hints": []
+    },
+    {
+      "id": "rail",
+      "case": "Example",
+      "path": "tile.json",
+      "qty": 1,
+      "group": "body",
+      "material": "guard",
+      "support": false,
+      "orientation": "auto",
+      "protected_holes": [],
+      "split_hints": []
+    },
+    {
+      "id": "short",
+      "case": "Example",
+      "path": "tile.json",
+      "qty": 1,
+      "group": "lid30",
+      "material": "board",
+      "support": false,
+      "orientation": "auto",
+      "protected_holes": [],
+      "split_hints": []
+    },
+    {
+      "id": "tall",
+      "case": "Example",
+      "path": "tile.json",
+      "qty": 1,
+      "group": "lid50",
+      "material": "board",
+      "support": false,
+      "orientation": "auto",
+      "protected_holes": [],
+      "split_hints": []
+    }
+  ]
+}

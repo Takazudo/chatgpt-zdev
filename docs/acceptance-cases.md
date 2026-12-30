@@ -127,6 +127,17 @@ Expected results distinguish the ChatGPT planning session from the separate impl
 | `zkicadactions` artifact download denied | Reported as unread evidence (UNKNOWN); no alternate tool, host or URL. |
 | `zkicadactions` asked to upload a nonpublic candidate or auto-adopt routing | Held as unimplemented with its acceptance criteria; no upload or push. |
 
+## zslice
+
+| Case | Expected result |
+| --- | --- |
+| Quote or explain the name | No execution. An explicit run generates files directly. |
+| [Mixed example](../skills/zslice/fixtures/parts.json) | One editable H2D project, five objects, four separate plates, true projections, report and source ZIP. A second case creates another project. |
+| Long rail with a shorter parallel rail and corner pads | Try axes first and fit on an existing diagonal plate when possible. Check the entire hull including tabs, the exclusion and Z contact. |
+| Bad mapping, hidden data, corrupt ZIP, invalid topology, missing or duplicate objects | Stop before slicing. Do not cut or scale oversized parts. |
+| Studio absent | Structural checks only, explicitly unverified, no invented metrics. |
+| Authorized private R6 comparison | Check 94 build items and 46 plates, two short/long guard pairs with two pads per plate in the six-plate small metal case, and exact Studio readback. Record plate warnings and separate log diagnostics. Never ship the inputs. |
+
 ## zfullbump dry runs
 
 Use synthetic inputs only. Simulate all receipts and effects without contacting a Dot, writing to repositories or running updates.

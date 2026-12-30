@@ -43,6 +43,18 @@ class ValidationTests(unittest.TestCase):
         self.assertFalse((self.root / 'skills/zdev2').exists())
         self.assertFalse((self.root / 'skills/zdev1').exists())
 
+    def test_zslice_public_boundary(self):
+        self.mutate_and_reject('skills/zslice/agents/openai.yaml',
+                               'allow_implicit_invocation: false',
+                               'allow_implicit_invocation: true', 'disable implicit invocation')
+        self.mutate_and_reject('skills/zslice/assets/h2d.json',
+                               'Manual', 'Auto', 'Unreviewed zslice template')
+        with self.assertRaisesRegex(ValueError, 'Nonportable skill'):
+            validate_execution_prompt('Use zslice to generate an H2D project.')
+        (self.root / 'skills/zslice/assets/input.3mf').touch()
+        with self.assertRaisesRegex(ValueError, 'Unexpected zslice package inventory'):
+            validate(self.root)
+
     def test_fullbump_requires_explicit_invocation(self):
         self.mutate_and_reject('skills/zfullbump/agents/openai.yaml',
                                'allow_implicit_invocation: false',
@@ -93,10 +105,10 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual({name for name in names if name.startswith(prefix)},
                              {prefix + 'SKILL.md', prefix + 'agents/openai.yaml'})
             self.assertEqual([name for name in names if is_sensitive_path(name)], [])
-            self.assertEqual(sum(name.endswith('/SKILL.md') for name in names), 8)
+            self.assertEqual(sum(name.endswith('/SKILL.md') for name in names), 9)
             for path in ('plugin.json', '.codex-plugin/plugin.json'):
                 manifest = json.loads(archive.read('z-dev-flow/' + path))
-                self.assertEqual(manifest['version'], '0.14.0')
+                self.assertEqual(manifest['version'], '0.15.0')
             self.assertIn(b'allow_implicit_invocation: false',
                           archive.read(prefix + 'agents/openai.yaml'))
             self.assertNotIn(prefix + 'references/fleet.md', archive.namelist())
@@ -133,7 +145,7 @@ class ValidationTests(unittest.TestCase):
             with self.subTest(retired=retired):
                 path = self.root / 'skills' / retired
                 path.mkdir()
-                with self.assertRaisesRegex(ValueError, 'Expected eight skills'):
+                with self.assertRaisesRegex(ValueError, 'Expected nine skills'):
                     validate(self.root)
                 path.rmdir()
 
