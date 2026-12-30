@@ -1,5 +1,11 @@
 # Release and migration
 
+## v0.15.0 H2D projects
+
+Check both manifests at 0.15.0, all nine skill entries and disabled implicit invocation for zslice and zfullbump. Run the validator, offline tests, tracked sensitive-path scan and public package build. Test ZIP integrity, inspect the allowlisted zslice files and rebuild the [mixed example](../skills/zslice/fixtures/parts.json) from a clean extraction. The text settings asset must match its reviewed digest. Exclude private inputs, account information, generated projects, toolpaths and the private fleet companion.
+
+Review the [acceptance cases](acceptance-cases.md) and [Studio procedure](../skills/zslice/references/studio.md). Record the exact revision, executable digest, commands, actual outcomes and unresolved diagnostics. Keep authorization for any installed-package update separate from the source PR.
+
 ## v0.14.0 Fleet validation and package reports
 
 Review the synthetic inventory, disclosure and one-run cases in [acceptance cases](acceptance-cases.md). Check both manifests, eight skills, explicit invocation and an unchanged public skill file inventory. Validate the public archive without private inputs. Keep the installed companion separate.

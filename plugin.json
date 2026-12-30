@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "z-dev-flow",
-  "version": "0.14.0",
-  "description": "Takazudo Chat planning and standalone Codex, Claude Code, or Grok handoffs for local or cloud development, with connected-computer observation",
+  "version": "0.15.0",
+  "description": "Takazudo Chat planning and standalone Codex, Claude Code, or Grok handoffs for local or cloud development, with connected-computer observation and H2D project generation",
   "author": {
     "name": "Takazudo"
   },
@@ -11,7 +11,7 @@
       "interface": {
         "displayName": "zudo-dev-flow",
         "shortDescription": "Plan \u2192 coding agents",
-        "longDescription": "Plan in Chat, optionally prototype UI or sweep issues, and hand off a standalone prompt and available artifacts to Codex, Claude Code, or Grok, locally or in the cloud. The implementation agent establishes issue tracking and records development progress. Eight skills: zdev, zplan, zproto, zgh, zstatus, zwatch, zkicadactions and explicit-only zfullbump. Connected-computer observation remains available.",
+        "longDescription": "Plan in Chat, optionally prototype UI or sweep issues, and hand off a standalone prompt and available artifacts to Codex, Claude Code, or Grok, locally or in the cloud. The implementation agent establishes issue tracking and records development progress. Nine skills: zdev, zplan, zproto, zgh, zstatus, zwatch, zkicadactions, explicit-only zfullbump and explicit-only zslice for editable H2D projects. Connected-computer observation remains available.",
         "developerName": "Takazudo",
         "category": "Productivity",
         "defaultPrompt": "Use zdev to help me plan and implement a development task.",

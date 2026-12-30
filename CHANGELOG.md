@@ -1,3 +1,8 @@
+## 0.15.0 — Unreleased
+
+- Add explicit-only zslice for editable H2D projects, plate previews, reproducible source bundles and optional Studio verification.
+- Check nine skills, the public zslice inventory and the reviewed text template. Preserve explicit-only zfullbump and its private companion boundary.
+
 ## 0.14.0 — Unreleased
 
 - Require documented mergeback and verification before reporting an authorized release complete.

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Validate the source/package contract using only the Python standard library."""
+import hashlib
 import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = {'zdev', 'zplan', 'zproto', 'zgh', 'zstatus', 'zwatch', 'zkicadactions', 'zfullbump'}
+SKILLS = {'zdev', 'zplan', 'zproto', 'zgh', 'zstatus', 'zwatch', 'zkicadactions', 'zfullbump', 'zslice'}
 
 
 def validate_execution_prompt(prompt):
@@ -17,7 +18,7 @@ def validate_execution_prompt(prompt):
     # Repository URLs and source paths can legitimately contain a skill's name.
     prose = re.sub(r'https?://[^\s`<>]+', '', prompt)
     prose = re.sub(r'(?<!\w)(?:\.{0,2}/)?(?:[\w.-]+/)+[\w.-]+', '', prose)
-    skills = r'zdev[123]?|zplan|zproto|zgh|zstatus|zwatch|zkicadactions|zfullbump|z-dev-flow|zudo-dev-flow|big-plan|x-wt-teams|prc'
+    skills = r'zdev[123]?|zplan|zproto|zgh|zstatus|zwatch|zkicadactions|zfullbump|zslice|z-dev-flow|zudo-dev-flow|big-plan|x-wt-teams|prc'
     if re.search(r'(?i)\b(?:' + skills + r')\b', prose):
         raise ValueError('Nonportable skill reference in execution prompt')
     if re.search(r'(?i)\b(?:planning\s+(?:chat(?:gpt)?|session)|(?:source|originating)\s+chat|chatgpt\s+planning)\b', prose):
@@ -144,10 +145,10 @@ def validate(root=ROOT):
     for key in ('logo', 'composerIcon'):
         asset = root / interface[key]
         check(asset.is_file() and asset.resolve().is_relative_to(root.resolve()), f'Invalid {key}')
-    check('Eight skills' in interface['longDescription'] and
+    check('Nine skills' in interface['longDescription'] and
           all(name in interface['longDescription'] for name in SKILLS), 'Incomplete skill listing')
     actual = {p.name for p in (root / 'skills').iterdir() if p.is_dir()}
-    check(actual == SKILLS, f'Expected eight skills; got {sorted(actual)}')
+    check(actual == SKILLS, f'Expected nine skills; got {sorted(actual)}')
     for name in sorted(actual):
         path = root / 'skills' / name / 'SKILL.md'
         check(path.is_file(), f'{name}: missing SKILL.md')
@@ -167,11 +168,11 @@ def validate(root=ROOT):
             continue
         agent = agent_path.read_text()
         check(f'display_name: "{name}"' in agent, f'{name}: agent display mismatch')
-        if name == 'zfullbump':
-            check('  default_prompt: "$zfullbump"' in agent.splitlines(), 'Expected explicit run command')
+        if name in ('zfullbump','zslice'):
+            check(f'  default_prompt: "${name}"' in agent.splitlines(), 'Expected explicit run command')
             check(agent.splitlines()[-2:] == ['policy:', '  allow_implicit_invocation: false']
                   and agent.count('policy:') == agent.count('allow_implicit_invocation') == 1,
-                  'zfullbump must disable implicit invocation')
+                  f'{name} must disable implicit invocation')
         else:
             check(f'Use ${name} for this development task.' in agent, f'{name}: stale agent prompt')
     for path in root.rglob('*'):
@@ -190,8 +191,25 @@ def validate(root=ROOT):
             target = target.split('#', 1)[0]
             dest = (path.parent / target).resolve()
             check(dest.is_relative_to(root.resolve()) and dest.exists(), f'Broken/escaping link in {path.relative_to(root)}: {target}')
+    skill = root / 'skills/zslice'
+    public = {'SKILL.md', 'agents/openai.yaml', 'assets/h2d.json', 'fixtures/parts.json',
+              'fixtures/tile.json', 'references/manifest.md', 'references/studio.md',
+              'scripts/zslice.py', 'scripts/project.py', 'scripts/geometry.py', 'scripts/studio.py'}
+    check({p.relative_to(skill).as_posix() for p in skill.rglob('*')
+           if p.is_file() and '__pycache__' not in p.parts} == public,
+          'Unexpected zslice package inventory')
+    template = skill / 'assets/h2d.json'
+    check(template.is_file() and hashlib.sha256(template.read_bytes()).hexdigest() ==
+          '16b2ece3f819bd41f4c3a58d4b0c7b7a29e526c68e0d663249405c7a4899702f',
+          'Unreviewed zslice template')
     # Protect planning, direct handoff and independent observation contracts.
     anchors = {
+        'skills/zslice/SKILL.md': [
+            'Explicit invocation only', 'without a planning handoff', 'NOT RUN',
+            'Never print', 'protected holes', 'one editable project per case'],
+        'skills/zslice/references/studio.md': [
+            'filament_nozzle_map', 'physical_extruder_map', 'Manual', 'Qhull',
+            'T1001', 'T65535', 'T65279', 'warning_message', '02.09.02.65'],
         'skills/zfullbump/SKILL.md': [
             'Explicit user run command only', 'Reject mentions, quotations', 'automatic invocation',
             'Dots only, no local fallback', 'Before fresh confirmation, no writes',
@@ -428,4 +446,4 @@ def validate(root=ROOT):
 
 if __name__ == '__main__':
     manifest = validate()
-    print(f"PASS: {manifest['name']} {manifest['version']}; eight skills, manifests, assets, references, and contract anchors")
+    print(f"PASS: {manifest['name']} {manifest['version']}; nine skills, manifests, assets, references, and contract anchors")
