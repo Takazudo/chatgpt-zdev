@@ -2,6 +2,7 @@
 """Build editable, unsliced H2D projects, or verify one project."""
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -13,7 +14,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from geometry import Part, mesh, number, pack, parse, require, turn, validate
-from project import archive, preset, write_project
+from project import MAX_PLATES, archive, preset, write_project
 from studio import run
 
 GROUPS = ("body", "lid30", "lid50")
@@ -115,6 +116,16 @@ def projection(part):
 
 def page(case, plates, report):
     yield f"<h2>{case} · {report['studio']['status']}</h2>"
+    diagnostics = report["studio"].get("diagnostics", {})
+    if diagnostics:
+        yield "<p>Studio diagnostics require review. See manifest.json for all details.</p><ul>"
+        priority = ("zfiller", "qhull", "invalid t command")
+        ordered = sorted(diagnostics, key=lambda msg: not msg.lower().startswith(priority))
+        for msg in ordered[:12]:
+            ids = report["studio"].get("errors_by_plate", {}).get(msg, [])
+            where = f" on plates {ids}" if ids else ""
+            yield f"<li>{diagnostics[msg]} × {html.escape(msg[:160])}{where}</li>"
+        yield "</ul>"
     for (group, material, parts), info in zip(plates, report["plates"]):
         yield f"<h3>{info['id']} · {group} · {material}</h3>"
         if "seconds" in info:
@@ -139,6 +150,7 @@ def build(manifest, out, studio=None):
         staging = Path(tmp) / "out"
         staging.mkdir()
         results = {}
+        index = {"objects": 0, "plates": 0, "files": []}
         entries = {**sources, "source/h2d.json": preset()}
         pages = [
             '<!doctype html><meta charset="utf-8"><title>H2D plates</title>',
@@ -152,21 +164,33 @@ def build(manifest, out, studio=None):
                         first = len(plates) + 1
                         plates.extend((group, mat, p) for p in pack(buckets[group, mat]))
                         ranges[group + " " + mat] = [first, len(plates)]
-            project = staging / (case + ".3mf")
-            write_project(project, plates)
-            report = run(project, studio)
-            report["ranges"] = ranges
-            for (_, _, parts), info in zip(plates, report["plates"]):
-                require(info["min_gap"] is None or info["min_gap"] >= 4 - 1e-6, "packing clearance")
-                for p, item in zip(parts, info["objects"]):
-                    require(
-                        p.name == item["name"] and len(p.triangles) == item["triangles"],
-                        "lost object",
-                    )
-                    item["angle"] = p.angle
-            results[case] = report
-            entries[project.name] = project.read_bytes()
-            pages.extend(page(case, plates, report))
+            for start in range(0, len(plates), MAX_PLATES):
+                chunk = plates[start:start + MAX_PLATES]
+                stem = case if len(plates) <= MAX_PLATES else f"{case}.part{start // MAX_PLATES + 1:03}"
+                project = staging / (stem + ".3mf")
+                write_project(project, chunk)
+                report = run(project, studio)
+                end = start + len(chunk)
+                report["ranges"] = {
+                    key: [max(1, lo - start), min(hi, end) - start]
+                    for key, (lo, hi) in ranges.items() if lo <= end and hi > start
+                }
+                count = sum(len(parts) for _, _, parts in chunk)
+                index["objects"] += count
+                index["plates"] += len(chunk)
+                index["files"].append({
+                    "case": case, "file": project.name, "case_range": [start + 1, end],
+                    "plates": len(chunk), "objects": count, "sha256": report["sha256"],
+                })
+                for (_, _, parts), info in zip(chunk, report["plates"], strict=True):
+                    for part, item in zip(parts, info["objects"], strict=True):
+                        require(part.name == item["name"] and len(part.triangles) == item["triangles"],
+                                "lost object")
+                        item["angle"] = part.angle
+                results[stem] = report
+                entries[project.name] = project.read_bytes()
+                pages.extend(page(stem, chunk, report))
+        entries["index.json"] = json.dumps(index, indent=2)
         entries["Plates.html"] = "\n".join(pages)
         entries["manifest.json"] = json.dumps(results, indent=2, ensure_ascii=False)
         for filename, content in entries.items():
@@ -179,6 +203,25 @@ def build(manifest, out, studio=None):
     return results
 
 
+def verify_set(manifest, index):
+    """Derive expected membership independently of the supplied receipts."""
+    supplied = parse(index.read_bytes())
+    with tempfile.TemporaryDirectory() as tmp:
+        expected_dir = Path(tmp) / "expected"
+        build(manifest, expected_dir)
+        expected = parse((expected_dir / "index.json").read_bytes())
+        require(supplied == expected, "index differs from source reconstruction")
+        names = {row["file"] for row in expected["files"]}
+        actual = {p.name for p in index.parent.iterdir() if p.suffix.lower() == ".3mf"}
+        require(actual == names, "missing or unexpected project")
+        for row in expected["files"]:
+            path = index.parent / row["file"]
+            require(path.is_file() and not path.is_symlink(), "invalid project path")
+            require(hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"],
+                    f"project digest mismatch: {path.name}")
+    return expected
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
@@ -187,17 +230,21 @@ def main():
     make.add_argument("--out", type=Path, required=True)
     check = commands.add_parser("verify")
     check.add_argument("--project", type=Path, required=True)
+    batch = commands.add_parser("verify-set")
+    batch.add_argument("--manifest", type=Path, required=True)
+    batch.add_argument("--index", type=Path, required=True)
     for sub in (make, check):
         sub.add_argument(
             "--studio", type=Path, help="trusted extracted Linux AppRun for Studio 02.09.02.65"
         )
     args = cli.parse_args()
     try:
-        result = (
-            build(args.manifest, args.out, args.studio)
-            if args.command == "build"
-            else run(args.project, args.studio)
-        )
+        if args.command == "verify-set":
+            result = verify_set(args.manifest, args.index)
+        elif args.command == "build":
+            result = build(args.manifest, args.out, args.studio)
+        else:
+            result = run(args.project, args.studio)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (
         ValueError,

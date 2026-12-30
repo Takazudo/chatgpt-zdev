@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 from pathlib import Path
 
@@ -88,6 +89,85 @@ class ProjectTests(unittest.TestCase):
             cli + ["verify", "--project", str(self.out / "Example.3mf")], cwd=self.root
         )
         self.assertEqual(len(json.loads(result)["plates"]), 4)
+
+    def large_board(self, qty):
+        self.manifest["items"] = self.manifest["items"][:1]
+        self.manifest["items"][0]["qty"] = qty
+        self.src.write_text(json.dumps(self.manifest))
+        tile = json.loads((SKILL / "fixtures/tile.json").read_text())
+        tile["vertices"] = [[x * 6, y * 13.8, z] for x, y, z in tile["vertices"]]
+        (self.src.parent / "tile.json").write_text(json.dumps(tile))
+
+    def test_packaged_split_boundaries(self):
+        package(self.root / "package.zip")
+        with zipfile.ZipFile(self.root / "package.zip") as z:
+            z.extractall(self.root)
+        cli = [sys.executable, str(self.root / "z-dev-flow/skills/zslice/scripts/zslice.py")]
+        for qty, sizes in [(36, [36]), (37, [36, 1]), (72, [36, 36]), (73, [36, 36, 1])]:
+            self.large_board(qty)
+            out = self.root / str(qty)
+            subprocess.check_call(cli + ["build", "--manifest", self.src, "--out", out],
+                                  stdout=subprocess.DEVNULL)
+            index = json.loads(subprocess.check_output(
+                cli + ["verify-set", "--manifest", self.src, "--index", out / "index.json"]))
+            self.assertEqual([r["plates"] for r in index["files"]], sizes)
+            self.assertEqual((index["objects"], index["plates"]), (qty, qty))
+            names = []
+            for i, row in enumerate(index["files"], 1):
+                stem = "Example" if qty == 36 else f"Example.part{i:03}"
+                self.assertEqual(row["file"], stem + ".3mf")
+                report = json.loads(subprocess.check_output(
+                    cli + ["verify", "--project", out / row["file"]]))
+                self.assertEqual(report["sha256"], row["sha256"])
+                names.extend(o["name"] for plate in report["plates"] for o in plate["objects"])
+            self.assertEqual(names, [f"body-board-panel.{i+1}" for i in range(qty)])
+
+    def test_reject_oversized_project(self):
+        self.large_board(37)
+        parts = zslice.load(self.src)[0]["Example"]["body", "board"]
+        plates = [("body", "board", p) for p in geometry.pack(parts)]
+        path = self.root / "oversized.3mf"
+        with self.assertRaisesRegex(ValueError, "1–36"):
+            project.write_project(path, plates)
+        with patch.object(project, "MAX_PLATES", 37):
+            project.write_project(path, plates)
+        with self.assertRaisesRegex(ValueError, "1–36"):
+            studio.run(path)
+        with self.assertRaisesRegex(ValueError, "1–36"):
+            project.write_project(path, [])
+
+    def test_set_must_match_original(self):
+        self.large_board(37)
+        self.make()
+        index = self.out / "index.json"
+        first, second = sorted(self.out.glob("*.3mf"))
+        alias = self.out / "duplicate.3mf"
+        shutil.copy(first, alias)
+        with self.assertRaisesRegex(ValueError, "unexpected"):
+            zslice.verify_set(self.src, index)
+        alias.unlink()
+        second.unlink()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            zslice.verify_set(self.src, index)
+        shutil.copy(first, second)
+        with self.assertRaisesRegex(ValueError, "digest"):
+            zslice.verify_set(self.src, index)
+        data = json.loads(index.read_bytes())
+        data["files"][1] = data["files"][0]
+        index.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "index"):
+            zslice.verify_set(self.src, index)
+
+    def test_preview_diagnostics_are_bounded(self):
+        messages = {str(i): 1 for i in range(20)}
+        messages.update({"ZFiller <test>": 2, "Qhull": 4, "Invalid T command (T1001)": 6})
+        report = {"studio": {"status": "sliced", "diagnostics": messages,
+                             "errors_by_plate": {"ZFiller <test>": [6]}}, "plates": []}
+        preview = "".join(zslice.page("case", [], report))
+        self.assertIn("ZFiller &lt;test&gt; on plates [6]", preview)
+        self.assertIn("Qhull", preview)
+        self.assertIn("T1001", preview)
+        self.assertEqual(preview.count("<li>"), 12)
 
     def test_multiple_cases_support_and_rotation(self):
         self.manifest["items"][0].update(case="Second", support=True, orientation=90)

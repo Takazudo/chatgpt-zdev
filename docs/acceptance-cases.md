@@ -133,6 +133,7 @@ Expected results distinguish the ChatGPT planning session from the separate impl
 | --- | --- |
 | Quote or explain the name | No execution. An explicit run generates files directly. |
 | [Mixed example](../skills/zslice/fixtures/parts.json) | One editable H2D project, five objects, four separate plates, true projections, report and source ZIP. A second case creates another project. |
+| 36, 37, 72 and 73 separate plates | Expect files with 36, 36+1, 36+36 and 36+36+1 plates respectively. Verify ordered coverage and receipts against the original input. Reject a 37-plate file, missing, altered or duplicate files and incorrect indexes. |
 | Long rail with a shorter parallel rail and corner pads | Try axes first and fit on an existing diagonal plate when possible. Check the entire hull including tabs, the exclusion and Z contact. |
 | Bad mapping, hidden data, corrupt ZIP, invalid topology, missing or duplicate objects | Stop before slicing. Do not cut or scale oversized parts. |
 | Studio absent | Structural checks only, explicitly unverified, no invented metrics. |

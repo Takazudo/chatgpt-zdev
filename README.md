@@ -31,7 +31,7 @@ python3 skills/zslice/scripts/zslice.py build --manifest skills/zslice/fixtures/
 python3 skills/zslice/scripts/zslice.py verify --project out/Example.3mf
 ```
 
-The example creates four plates covering five parts. Open `out/Plates.html` to inspect the top views. The ZIP includes the editable project, reports and reproducible sources. Add [Studio verification](skills/zslice/references/studio.md) for measured times, mass and toolpath checks. No physical print is authorized.
+The example creates four plates covering five parts. Cases above 36 plates produce numbered projects. Check all files with `python3 skills/zslice/scripts/zslice.py verify-set --manifest skills/zslice/fixtures/parts.json --index out/index.json` using the same manifest as the build. Open `out/Plates.html` to inspect the top views. The ZIP includes the editable project, reports and reproducible sources. Add [Studio verification](skills/zslice/references/studio.md) for measured times, mass and toolpath checks. No physical print is authorized.
 
 ## Execution environments
 

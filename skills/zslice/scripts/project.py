@@ -49,7 +49,15 @@ def meta(parent, **attrs):
         ET.SubElement(parent, "metadata", key=key, value=value)
 
 
+MAX_PLATES = 36  # Studio 02.09.02.65 limit per project
+
+
+def check_count(plates):
+    require(1 <= len(plates) <= MAX_PLATES, f"expected 1–36 plates, got {len(plates)}")
+
+
 def write_project(path, plates):
+    check_count(plates)
     root = ET.Element(
         "model",
         {
@@ -338,6 +346,7 @@ def verify(path):
     require(items and items.keys() == instances.keys() == settings.keys(), "missing build object")
     assigned, names, used, identifiers = set(), set(), set(), set()
     plates = config.findall("plate")
+    check_count(plates)
     result = []
     for i, plate in enumerate(plates):
         shape(plate, "", "metadata model_instance")

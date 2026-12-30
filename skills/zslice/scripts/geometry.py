@@ -193,12 +193,19 @@ def candidates(poly, plate):
                 yield (offset - y * ny) / nx, y
 
 
+def area(poly):
+    return abs(sum(a[0]*b[1] - a[1]*b[0] for a, b in sides(poly))) / 2
+
+
 def place(part, plate):
     angles = [part.orientation]
     if part.orientation == "auto":
         angles = [0, 90] + [p.angle + a for p in plate for a in (0, 90)]
         angles.extend(a for i in range(45) for a in (45 - i, 45 + i, -45 + i, -45 - i))
     outline = [(x, y, 0) for x, y in hull(part.vertices)]
+    # No rotation can fit two disjoint hulls larger than the usable rectangle.
+    if plate and area(outline) + sum(area(p.poly) for p in plate) > 321 * 316 + EPS:
+        return False
     for angle in dict.fromkeys(angles):
         rotated = rotate(outline, angle)
         (x0, _), (y0, _), _ = bounds(rotated)
