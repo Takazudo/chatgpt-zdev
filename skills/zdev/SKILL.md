@@ -1,11 +1,11 @@
 ---
 name: zdev
-description: "Plan every session here with -dots and show the Mermaid flow. Add -delegate to send the private planning chat URL to the user's Dot via Chrome. Plan Takazudo development work in Chat, optionally prototype UI or sweep issues, and deliver a standalone prompt for Codex, Claude Code, or Grok. Supports ten cloud/local execution environments and continuous issue-sweep/development with -a."
+description: "Use -coc for a Mermaid graph executed by one Codex Cloud parent with subagents. Add -delegate to send the private planning chat URL to the user's Dot via Chrome. Plan Takazudo development work in Chat, optionally prototype UI or sweep issues, and deliver a standalone prompt for Codex, Claude Code, or Grok. Supports ten cloud/local execution environments and continuous issue-sweep/development with -a."
 ---
 
 # zdev
 
-For `-dots`, read [Dot coordination](references/dots.md) first. **Plan everything in this session.** Match the detail of `-m -coc` without inferring merge permission. Split independent work, write every child and review prompt here and validate all dependencies. Show the flow as a Mermaid diagram in this chat before delivery. The Dot manages execution of that finished plan. Only `-dots -delegate` or an explicit request to send to the Dot triggers delivery via ChatGPT in Google Chrome. Send the verified private planning chat URL and a short receipt checklist. Confirm the Dot can read the final revision. Use private attachments for inaccessible content and verify each worker’s inputs. Never send a preliminary assignment. Explain an unpaired `-delegate` without sending.
+When Codex Cloud is selected, follow [Codex Cloud execution and delivery](references/dots.md). Plan the Mermaid graph here. One Codex Cloud parent runs it with in-session subagents. Only `-coc -delegate` requests automatic delivery via the Dot. Never infer merge permission. The Dot forwards the finalized prompt unchanged and verifies one launch. For unpaired `-delegate`, explain the required pairing without sending.
 
 Read [the workflow contract](references/workflow-contract.md), [the handoff rules](references/handoff.md), [implementation tracking](references/implementation-tracking.md), [the artifact storage rules](references/artifact-storage.md), [terminal resource cleanup](references/resource-cleanup.md), and the relevant `zplan`, `zproto`, or `zgh` skill.
 

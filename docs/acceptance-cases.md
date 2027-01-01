@@ -11,8 +11,12 @@ Expected results distinguish the ChatGPT planning session from the separate impl
 | Wrong release root, moving tip or competing owner | HOLD before mutation. Reconcile ownership and repeat exact-candidate review and CI after changes. Never force, reset or discard required ancestry. |
 | Reservation shared, moved or deletion unsupported | Preserve it and record why. Clean only an unchanged task-owned reservation after full verification. |
 | `zdev` rough request | Complete grounded standalone prompt plus necessary artifacts; the planning Chat and its helpers perform only read-only GitHub research and initiate no GitHub-write approval requests. |
-| `-dots` with two independent topics and a dependent integration | Show a Mermaid fork and join here. Supply ready-to-send prompts for both topics, integration and each independent review before contacting anyone. No send, merge or nested manager. |
-| `-dots -m -delegate` | Show the same graph and prompt set before sending via Chrome. Verify the intended Dot, private planning URL, revision, prompt manifest and file checks. Distinguish acknowledgement from actual launch. Preserve reviewed merge intent. |
+| `-coc` with independent topics and dependent integration | Mermaid fork and join, one parent prompt, internal topic subagents and independent review. No delivery or merge. |
+| `-m -coc -delegate` | Verify private URL, manifest, end marker and receipt. Forward unchanged to one parent via Chrome. Verify one session ID. Only the parent coordinates and merges after review and checks. |
+| Retired `-dots -delegate` | Explain migration. No send or implicit host selection. |
+| Serial schema, client, docs and tests | One topic owner, ordered steps, no intermediate Dot decisions. |
+| Fixture failure then invalidated design | Repair routine failures in place. For a hard conflict spawn a read-only planning subagent inside the same session, continue independent work, revise edges and resume the owner. No external Work session. |
+| No subagent facility | Record unavailable review, continue safe independent work, hold gated merge and avoid external fan-out. |
 | Final plan visible at a project URL ending in `/c/<conversation-id>` | Verify the short private URL with `?no_universal_links=1` opens the same ID and final revision. Send only the link and checklist to the Dot. Keep prompts standalone. |
 | Title collision, stale draft, unrelated private material or wrong conversation | Withhold the unverified link. Deliver the approved content privately to the verified recipient. Never create a public share. |
 | Dot acknowledges but cannot read a file or sees an earlier revision | Reconcile the ID, send only missing content privately and verify the end marker, prompt keys and file hashes before launch. |
