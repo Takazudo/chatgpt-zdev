@@ -1,3 +1,8 @@
+## 0.16.0 — 2027-01-02
+
+- Replace `-dots` with a dependency graph managed inside one Codex Cloud session. Keep serial work together and replan with a read-only subagent when needed.
+- Pair `-delegate` with `-coc` for private delivery and a single launch. Preserve merge and continuous permissions independently.
+
 ## 0.15.0 — Unreleased
 
 - Add explicit-only zslice for editable H2D projects, plate previews, reproducible source bundles and optional Studio verification.

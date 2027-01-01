@@ -5,8 +5,8 @@ A personal ChatGPT plugin for repository-grounded development planning in Chat, 
 ## Use
 
 - `zdev for https://github.com/owner/repo: <goal>` plans the work and returns a copyable implementation prompt.
-- `zdev -dots ...` prepares a Codex Cloud plan in this chat, shows the flow in Mermaid and supplies every direct implementation and review prompt, including dependencies. The user's Dot coordinates execution. Preparation alone sends nothing.
-- `zdev -dots -delegate ...` shows the same plan first, then sends the intended Dot a verified private ChatGPT conversation URL in Chrome. Check the revision and prompt manifest with the Dot. Send missing content privately if needed. Each worker checks its own input files. Add `-m` to request reviewed merges. Continuous work (`-a`), UI acceptance and separate release permissions remain independent. See [Dot coordination](skills/zdev/references/dots.md).
+- `zdev -coc ...` prepares a Mermaid dependency graph and one standalone Codex Cloud prompt. The parent schedules topic subagents, review, integration and conditional replanning in the same session. No automatic send.
+- `zdev -m -coc -delegate ...` adds reviewed merge authority and sends the finished plan privately via Chrome. The Dot forwards it intact to one Codex Cloud parent and verifies launch. Omit `-m` to leave PRs open. Continuous work and release permissions remain separate. Replace the retired `-dots` with `-coc`. See [Codex Cloud execution and delivery](skills/zdev/references/dots.md).
 - `zdev -pr ...` iterates UI prototypes in Chat until the user accepts a direction, then plans and packages real artifacts when available.
 - `zdev -is ...` sweeps the requested backlog with one bulk triage checkpoint. `-isask` interviews candidates, including postponed issues. If both appear, `-isask` wins.
 - `zdev -m -is for https://github.com/zudolab/zudo-text` sweeps issues, and tells the later implementation session to merge only after complete implementation and verification under repository policy.
@@ -99,11 +99,11 @@ Keep the complete prompt in Chat for copying. With Codex Cloud (`-coc`), save re
 - Audit leaves dependency majors to agent judgment. Explicitly request extra migration and regression work with `zfullbump audit major も頑張って`. Confirm the effort per target.
 - Combine modes in any order, for example `zfullbump -audit --is` excludes zudo. Each mode accepts zero, one or two leading dashes.
 
-Chat refreshes the inventory and asks for confirmation of the displayed list, icons choice, effects and modes. Opt in to extras individually. Changes require renewed confirmation. Only after approval does Chat prepare the full plan and deliver it privately to the intended Dot. Execution is Dots-only with independent review and CI. Project patch/minor releases require explicit permission. Dependency majors never grant project major releases.
+Chat refreshes the inventory and asks for confirmation of the displayed list, icons choice, effects and modes. Opt in to extras individually. Changes require renewed confirmation. Only after approval does Chat prepare the full plan and deliver it privately to the intended Dot. Delivery is through the Dot to one Codex Cloud parent with independent review and CI. Project patch/minor releases require explicit permission. Dependency majors never grant project major releases.
 
 The installed companion declares the inventory size. Chat checks counts, unique identities and exact inclusions and exclusions. Archived and excluded repositories stay read-only. Confirm one-off corrections with paths, effects and tests for each affected consumer. They expire after the run.
 
-During an approved bump, the Dot can report verified package findings within separately confirmed issue permissions. It checks for duplicates and uses synthetic examples. Naming a consumer requires explicit owner approval for that report and destination. Issue permission never authorizes upstream code changes.
+During an approved bump, the Codex Cloud parent can report verified package findings within separately confirmed issue permissions. It checks for duplicates and uses synthetic examples. Naming a consumer requires explicit owner approval for that report and destination. Issue permission never authorizes upstream code changes.
 
 ## Source validation and packaging
 

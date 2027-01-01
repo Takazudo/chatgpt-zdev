@@ -81,7 +81,7 @@ def execution_additions(root=ROOT):
     if len(environments) != 4:
         raise ValueError('Expected environment, local worker and two Grok capability additions')
     return {
-        'dots': blocks('dots')[0],
+        'cloud_parent': blocks('dots')[0],
         'environment': environments[0],
         'local': environments[1],
         'grok_local': environments[2],
@@ -91,24 +91,17 @@ def execution_additions(root=ROOT):
     }
 
 
-def dots_target(allowed):
-    """Resolve the documented coordinator constraint for handoff checks."""
-    if allowed and 'coc' not in allowed:
-        raise ValueError('Dot coordination requires Codex Cloud')
-    return 'coc'
-
-
-def handoff_profiles(template, additions, *, dots=False, delegate=False, allowed=()):
-    """Compose template checks for resolved targets, merge and continuous modes."""
-    if delegate and not dots:
-        raise ValueError('Delivery requires Dot coordination')
-    # Delivery changes the transport, never the execution prompt or permissions.
+def handoff_profiles(template, additions, *, delegate=False, allowed=()):
+    """Compose resolved host profiles. Delivery only narrows the host set."""
+    if delegate and 'coc' not in allowed:
+        raise ValueError('Delivery requires Codex Cloud')
+    targets = ('coc',) if delegate else allowed or ('portable', 'ccc', 'cccp', 'coc', 'cowsl', 'comac', 'ccwsl', 'ccmac', 'grmac', 'grwsl', 'grc')
     for authorized, base in handoff_variants(template).items():
-        for target in (dots_target(allowed),) if dots else ('portable', 'ccc', 'cccp', 'coc', 'cowsl', 'comac', 'ccwsl', 'ccmac', 'grmac', 'grwsl', 'grc'):
+        for target in dict.fromkeys(targets):
             for continuous in (False, True):
                 parts = [base, additions['environment']]
-                if dots:
-                    parts.insert(0, additions['dots'])
+                if target == 'coc':
+                    parts.insert(0, additions['cloud_parent'])
                 if target == 'cccp':
                     parts.append(additions['project'])
                 elif target in ('cowsl', 'comac', 'ccwsl', 'ccmac'):
@@ -240,7 +233,7 @@ def validate(root=ROOT):
             "A dependency major never authorizes a project's own major release", 'zdev -is sweep',
             'paginate all accessible repositories for both Takazudo and zudolab',
             'icons choice', 'require individual opt-in', 'fresh explicit confirmation **after** the list',
-            're-confirm before proceeding', 'zdev -m -dots -delegate', 'Mermaid flow',
+            're-confirm before proceeding', 'zdev -m -coc -delegate', 'Mermaid flow',
             'verified private planning chat URL', 'Reuse existing sessions',
             'successful matching `l-release`', 'npm latest resolves', 'exact-head review',
             'current passing CI', 'Verify merged SHA', 'explicitly confirmed project patch/minor',
@@ -249,9 +242,9 @@ def validate(root=ROOT):
         'skills/zstatus/SKILL.md': ['host-supported connected-computer delegation route', 'every window and every pane', 'do not send `go on`'],
         'skills/zstatus/references/observation.md': ['source data, not authorization', 'physical server/pane', 'Restarted work', 'Test/build failures', 'unknown/inaccessible'],
         'skills/zwatch/SKILL.md': ['rescan all sessions, windows and panes', 'newly created active sessions', 'Do not restart idle/completed agents', 'explicit user authorization', 'two per run', 'three total per watch', 'do not resend', 'An echoed input alone', 'at most three read-only reconnect checks', 'monitoring has ended', 'stop watching', 'do not invent a default deadline', 'keep unchanged cycles quiet', 'retain the unresolved watch as blocked', 'Preserve the ledger, event deduplication and recovery budgets'],
-        'skills/zdev/SKILL.md': ['During the current ChatGPT planning session', 'GitHub and repository history are read-only', 'This includes delegated helpers', 'Do not initiate GitHub-write approval requests here', 'sole planning entry point', 'references/dots.md', '-dots -delegate', '-isask', '-m', '-cccp', '-coc', '-cowsl', '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-a', 'Codex, Claude Code, or Grok', 'before implementation'],
+        'skills/zdev/SKILL.md': ['During the current ChatGPT planning session', 'GitHub and repository history are read-only', 'This includes delegated helpers', 'Do not initiate GitHub-write approval requests here', 'sole planning entry point', 'references/dots.md', '-coc -delegate', '-isask', '-m', '-cccp', '-coc', '-cowsl', '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-a', 'Codex, Claude Code, or Grok', 'before implementation'],
         'skills/zdev/references/dots.md': [
-            'Write every complete child prompt here before handoff', 'including later dependent sessions',
+            'Use in-session subagents only', 'Keep serial steps with one owner',
             'acyclic prerequisites', 'The flow overview is the diagram alone.',
             'After validation and the in-chat diagram', 'Google Chrome', 'Honor later pauses',
             'https://chatgpt.com/c/<conversation-id>?no_universal_links=1',
@@ -259,7 +252,7 @@ def validate(root=ROOT):
             'END-DISPATCH', 'one check the Dot must read from the plan itself',
             'attach the verified file to the same session', 'Never re-send a confirmed delivery',
             'Resume only confirmed missing parts', 'If delivery remains uncertain, stop sending', 'An acknowledgement alone proves receipt.',
-            'Send each prepared prompt intact', 'Do not rewrite the plan',
+            'forward the complete parent prompt unchanged', 'spawn a read-only planning subagent',
         ],
         'skills/zdev/references/execution-environments.md': ['deduplicated allowed set, not an ordered preference list', 'This prompt can run in any supported environment.', 'hard scope constraint', 'select only from that set', 'Do not start or assign an inseparable task whose required implementation or acceptance needs an environment outside the allowed set', 'CI may satisfy legitimate repository gates but does not expand the allowed environments', 'only when Claude Code Cloud Project is selected', 'Reuse the same subagent for follow-ups and corrections within its topic', 'one coherent substantive topic', 'preserve chosen models and effort unless the user explicitly changes them', 'Grok CLI has no computer-use interaction', 'Grok bot cloud likewise uses only actual cloud facilities'],
         'skills/zdev/references/ui-acceptance.md': ['every user-visible UI/CSS change, regardless of runner', 'omit it for backend-only work', 'exact accepted round', 'rejected alternatives', 'visual direction just to obtain a comparator', 'meaningful populated content', 'actual built product route', 'computed values and bounding boxes', 'winning cascade', 'compare matched screenshot pairs', 'separate reviewer when supported', 'same non-Fast policy', 'leave that UI unverified and off the merge-ready list'],
@@ -422,8 +415,8 @@ def validate(root=ROOT):
                 for phrase in common + lifecycle[authorized]:
                     check(phrase in prompt, f'Missing implementation contract {phrase!r} (merge={authorized})')
             if additions is not None:
-                for dots, delegate in ((False, False), (True, False), (True, True)):
-                    for _, _, _, composed in handoff_profiles(template, additions, dots=dots, delegate=delegate):
+                for allowed, delegate in (((), False), (('coc',), True)):
+                    for _, _, _, composed in handoff_profiles(template, additions, allowed=allowed, delegate=delegate):
                         validate_execution_prompt(composed)
         except ValueError as exc:
             errors.append(str(exc))

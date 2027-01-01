@@ -1,6 +1,6 @@
 # Execution environments
 
-For `-dots`, follow [Dot coordination](dots.md) before host selection. The current session completes the dependency graph and every standalone child and review prompt, then shows the Mermaid flow here. The Dot coordinates execution. Only `-dots -delegate` or an explicit send request adds delivery of the verified private planning chat URL through ChatGPT in Chrome.
+When Codex Cloud is selected, follow [Codex Cloud execution and delivery](dots.md). Plan the Mermaid graph here. One Codex Cloud parent runs it with in-session subagents. Only `-coc -delegate` requests automatic delivery via the Dot. Never infer merge permission.
 
 Read this contract before selecting executable scope or adding environment-specific handoff instructions. Environment arguments form a deduplicated allowed set, not an ordered preference list. Normalize the harmless spaced spelling `- cccp` to `-cccp`. Honor explicit environment constraints stated in prose as well as flags; the current planning or implementation host never supplies extra permission.
 

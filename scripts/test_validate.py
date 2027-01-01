@@ -108,7 +108,7 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(sum(name.endswith('/SKILL.md') for name in names), 9)
             for path in ('plugin.json', '.codex-plugin/plugin.json'):
                 manifest = json.loads(archive.read('z-dev-flow/' + path))
-                self.assertEqual(manifest['version'], '0.15.0')
+                self.assertEqual(manifest['version'], '0.16.0')
             self.assertIn(b'allow_implicit_invocation: false',
                           archive.read(prefix + 'agents/openai.yaml'))
             self.assertNotIn(prefix + 'references/fleet.md', archive.namelist())
@@ -167,7 +167,7 @@ class ValidationTests(unittest.TestCase):
         facade = (self.root / 'skills/zdev/SKILL.md').read_text()
         self.assertIn('sole planning entry point', facade)
         for flag in ('-m', '-pr', '-is', '-isask', '-ccc', '-cccp', '-coc', '-cowsl',
-                     '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-dots', '-delegate', '-a'):
+                     '-comac', '-ccwsl', '-ccmac', '-grmac', '-grwsl', '-grc', '-delegate', '-a'):
             self.assertIn(flag, facade)
         contract = (self.root / 'skills/zdev/references/workflow-contract.md').read_text()
         for phrase in ('`-isask` wins', '`-isask -m -pr`', 'merge or hold decision for each PR',
@@ -440,7 +440,7 @@ class ValidationTests(unittest.TestCase):
                     self.assertIn('report available automatic deployment results separately without assuming deployment succeeded', composed)
 
     def test_dot_planning_and_delivery_guards(self):
-        for guard in ('Write every complete child prompt here before handoff',
+        for guard in ('Use in-session subagents only',
                       'The flow overview is the diagram alone.',
                       'After validation and the in-chat diagram', 'Never re-send a confirmed delivery',
                       'https://chatgpt.com/c/<conversation-id>?no_universal_links=1',
@@ -448,7 +448,7 @@ class ValidationTests(unittest.TestCase):
                       'END-DISPATCH', 'one check the Dot must read from the plan itself',
                       'attach the verified file to the same session',
                       'Resume only confirmed missing parts', 'If delivery remains uncertain, stop sending',
-                      'Send each prepared prompt intact', 'Do not rewrite the plan'):
+                      'forward the complete parent prompt unchanged', 'spawn a read-only planning subagent'):
             with self.subTest(guard=guard):
                 self.mutate_and_reject('skills/zdev/references/dots.md', guard,
                                        'REMOVED', 'Missing contract anchor')
@@ -466,12 +466,12 @@ class ValidationTests(unittest.TestCase):
     def test_dot_composition(self):
         additions = execution_additions(self.root)
         template = self.prompt_template()
-        with self.assertRaisesRegex(ValueError, 'requires Dot coordination'):
+        with self.assertRaisesRegex(ValueError, 'requires Codex Cloud'):
             list(handoff_profiles(template, additions, delegate=True))
-        for hosts in [(), ('coc',), ('grc', 'coc'), ('coc', 'comac')]:
-            profiles = list(handoff_profiles(template, additions, dots=True, allowed=hosts))
+        for hosts in [ ('coc',), ('grc', 'coc'), ('coc', 'comac')]:
+            profiles = list(handoff_profiles(template, additions, allowed=('coc',)))
             self.assertEqual(len(profiles), 4)
-            delivered = list(handoff_profiles(template, additions, dots=True, delegate=True, allowed=hosts))
+            delivered = list(handoff_profiles(template, additions, delegate=True, allowed=hosts))
             self.assertEqual(profiles, delivered)
             for target, merge, continuous, prompt in profiles:
                 self.assertEqual(target, 'coc')
@@ -481,9 +481,11 @@ class ValidationTests(unittest.TestCase):
                 self.assertEqual('Keep delivery issues open pending integration' in prompt, not merge)
                 validate_execution_prompt(prompt)
         with self.assertRaisesRegex(ValueError, 'requires Codex Cloud'):
-            list(handoff_profiles(template, additions, dots=True, allowed=('grc', 'comac')))
-        for *_, prompt in handoff_profiles(template, additions):
-            self.assertNotIn(additions['dots'], prompt)
+            list(handoff_profiles(template, additions, delegate=True, allowed=('grc', 'comac')))
+        for target, _, _, prompt in handoff_profiles(template, additions):
+            self.assertEqual(additions['cloud_parent'] in prompt, target == 'coc')
+        for path in (self.root / 'skills').rglob('*.md'):
+            self.assertNotIn('-dots', path.read_text())
 
     def test_environment_mapping_cannot_drift(self):
         self.mutate_and_reject('skills/zdev/references/execution-environments.md',

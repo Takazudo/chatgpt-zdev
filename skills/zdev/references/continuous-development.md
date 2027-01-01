@@ -4,7 +4,7 @@ Use this reference for explicit `-a`, or an equally explicit request for repeate
 
 ## Ground the first wave
 
-For [Dot coordination](dots.md), prepare every known wave here, with complete instructions for subsequent sweeps, routine repairs and repeat reviews. The Dot dispatches those instructions against verified findings. It returns material changes of scope or design to the planner.
+For [Codex Cloud](dots.md), prepare known waves and repair procedures here. The same parent manages new findings, topic subagents, review and replanning throughout the sweep.
 
 Read repository instructions and fully inventory open issues and PRs with pagination. Read candidate bodies and relevant comments, recent merged work, current source and available CI evidence. Record the target branch and inspected SHA. An open issue may be an acceptance hold after its code landed; confirm the remaining requirement before proposing another implementation. A stale title is not proof that a bug remains.
 
